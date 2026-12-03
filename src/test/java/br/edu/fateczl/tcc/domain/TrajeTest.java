@@ -1,14 +1,7 @@
 package br.edu.fateczl.tcc.domain;
 
-import br.edu.fateczl.tcc.enums.CondicaoTraje;
-import br.edu.fateczl.tcc.enums.CorTraje;
-import br.edu.fateczl.tcc.enums.EstampaTraje;
-import br.edu.fateczl.tcc.enums.SexoEnum;
-import br.edu.fateczl.tcc.enums.StatusTraje;
-import br.edu.fateczl.tcc.enums.TamanhoTraje;
-import br.edu.fateczl.tcc.enums.TecidoTraje;
-import br.edu.fateczl.tcc.enums.TexturaTraje;
-import br.edu.fateczl.tcc.enums.TipoTraje;
+import br.edu.fateczl.tcc.domain.traje.Traje;
+import br.edu.fateczl.tcc.enums.*;
 import org.junit.jupiter.api.DisplayName;
 import org.junit.jupiter.api.Nested;
 import org.junit.jupiter.api.Test;
@@ -39,21 +32,23 @@ class TrajeTest {
         @Test
         @DisplayName("Deve criar traje com todos os dados")
         void deve_criar_traje_com_todos_os_dados() {
-            Traje traje = new Traje(
-                    1L,
-                    "Traje executivo azul",
-                    TamanhoTraje.M,
-                    CorTraje.AZUL,
-                    TipoTraje.FRAQUE,
-                    SexoEnum.MASCULINO,
-                    new BigDecimal("150.00"),
-                    StatusTraje.DISPONIVEL,
-                    "Fraque Azul",
-                    TecidoTraje.SEDA,
-                    EstampaTraje.LISA,
-                    TexturaTraje.LISO,
-                    CondicaoTraje.NOVO,
-                    null);
+            Traje traje = Traje.builder()
+                    .id(1L)
+                    .descricao("Traje executivo azul")
+                    .tamanho(TamanhoTraje.M)
+                    .cor(CorTraje.AZUL)
+                    .tipo(TipoTraje.FRAQUE)
+                    .genero(SexoEnum.MASCULINO)
+                    .valorItem(new BigDecimal("150.00"))
+                    .status(StatusTraje.DISPONIVEL)
+                    .nome("Fraque Azul")
+                    .tecido(TecidoTraje.SEDA)
+                    .estampa(EstampaTraje.LISA)
+                    .textura(TexturaTraje.LISO)
+                    .condicao(CondicaoTraje.NOVO)
+                    .imagemUrl(null)
+                    .dataCadastro(null)
+                    .build();
 
             assertEquals(1L, traje.getId());
             assertEquals("Traje executivo azul", traje.getDescricao());
@@ -253,7 +248,7 @@ class TrajeTest {
             Traje traje = new Traje();
             traje.setId(1L);
 
-            assertNotEquals(traje, null);
+            assertNotEquals(null, traje);
         }
 
         @Test
@@ -271,23 +266,24 @@ class TrajeTest {
     class ToString_ {
 
         @Test
-        @DisplayName("Deve conter informacoes do traje na representacao textual")
+        @DisplayName("Deve conter informações do traje na representação textual")
         void deve_conter_informacoes_do_traje_na_representacao_textual() {
-            Traje traje = new Traje(
-                    1L,
-                    "Traje executivo",
-                    TamanhoTraje.M,
-                    CorTraje.PRETO,
-                    TipoTraje.FRAQUE,
-                    SexoEnum.MASCULINO,
-                    new BigDecimal("150.00"),
-                    StatusTraje.DISPONIVEL,
-                    "Fraque",
-                    TecidoTraje.SEDA,
-                    EstampaTraje.LISA,
-                    TexturaTraje.LISO,
-                    CondicaoTraje.NOVO,
-                    null);
+            Traje traje = Traje.builder()
+                    .id(1L)
+                    .descricao("Traje executivo")
+                    .tamanho(TamanhoTraje.M)
+                    .cor(CorTraje.PRETO)
+                    .tipo(TipoTraje.FRAQUE)
+                    .genero(SexoEnum.MASCULINO)
+                    .valorItem(new BigDecimal("150.00"))
+                    .status(StatusTraje.DISPONIVEL)
+                    .nome("Fraque")
+                    .tecido(TecidoTraje.SEDA)
+                    .estampa(EstampaTraje.LISA)
+                    .textura(TexturaTraje.LISO)
+                    .condicao(CondicaoTraje.NOVO)
+                    .imagemUrl(null)
+                    .build();
 
             String resultado = traje.toString();
 

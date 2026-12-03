@@ -1,6 +1,6 @@
 package br.edu.fateczl.tcc.dto;
 
-import br.edu.fateczl.tcc.domain.Endereco;
+import br.edu.fateczl.tcc.domain.endereco.Endereco;
 import br.edu.fateczl.tcc.enums.SiglaEstados;
 import org.junit.jupiter.api.DisplayName;
 import org.junit.jupiter.api.Nested;

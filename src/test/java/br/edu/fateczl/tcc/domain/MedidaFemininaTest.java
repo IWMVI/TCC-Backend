@@ -1,5 +1,7 @@
 package br.edu.fateczl.tcc.domain;
 
+import br.edu.fateczl.tcc.domain.cliente.Cliente;
+import br.edu.fateczl.tcc.domain.medida.MedidaFeminina;
 import br.edu.fateczl.tcc.enums.SexoEnum;
 import org.junit.jupiter.api.DisplayName;
 import org.junit.jupiter.api.Nested;
@@ -41,21 +43,21 @@ class MedidaFemininaTest {
             LocalDate dataMedida = LocalDate.of(2024, 1, 15);
             Cliente cliente = criarCliente();
 
-            MedidaFeminina medida = new MedidaFeminina(
-                    1L,
-                    new BigDecimal("65.0"),
-                    new BigDecimal("58.0"),
-                    SexoEnum.FEMININO,
-                    dataMedida,
-                    cliente,
-                    new BigDecimal("90.0"),
-                    new BigDecimal("18.0"),
-                    new BigDecimal("40.0"),
-                    new BigDecimal("38.0"),
-                    new BigDecimal("12.0"),
-                    new BigDecimal("95.0"),
-                    new BigDecimal("100.0")
-            );
+            MedidaFeminina medida = MedidaFeminina.builder()
+                    .id(1L)
+                    .cintura(new BigDecimal("65.0"))
+                    .manga(new BigDecimal("58.0"))
+                    .sexo(SexoEnum.FEMININO)
+                    .dataMedida(dataMedida)
+                    .cliente(cliente)
+                    .alturaBusto(new BigDecimal("90.0"))
+                    .raioBusto(new BigDecimal("18.0"))
+                    .corpo(new BigDecimal("40.0"))
+                    .ombro(new BigDecimal("38.0"))
+                    .decote(new BigDecimal("12.0"))
+                    .quadril(new BigDecimal("95.0"))
+                    .comprimentoVestido(new BigDecimal("100.0"))
+                    .build();
 
             assertEquals(1L, medida.getId());
             assertEquals(new BigDecimal("65.0"), medida.getCintura());

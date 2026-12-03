@@ -1,6 +1,6 @@
 package br.edu.fateczl.tcc.specification;
 
-import br.edu.fateczl.tcc.domain.Aluguel;
+import br.edu.fateczl.tcc.domain.aluguel.Aluguel;
 import br.edu.fateczl.tcc.enums.StatusAluguel;
 import br.edu.fateczl.tcc.enums.TipoOcasiao;
 import org.springframework.data.jpa.domain.Specification;

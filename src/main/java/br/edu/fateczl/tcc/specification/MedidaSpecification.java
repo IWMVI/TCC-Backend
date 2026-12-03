@@ -1,6 +1,6 @@
 package br.edu.fateczl.tcc.specification;
 
-import br.edu.fateczl.tcc.domain.Medida;
+import br.edu.fateczl.tcc.domain.medida.Medida;
 import br.edu.fateczl.tcc.enums.SexoEnum;
 import org.springframework.data.jpa.domain.Specification;
 

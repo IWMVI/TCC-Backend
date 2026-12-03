@@ -1,6 +1,6 @@
 package br.edu.fateczl.tcc.util;
 
-import br.edu.fateczl.tcc.domain.Traje;
+import br.edu.fateczl.tcc.domain.traje.Traje;
 import br.edu.fateczl.tcc.dto.traje.TrajeRequest;
 import br.edu.fateczl.tcc.dto.traje.TrajeResponse;
 import br.edu.fateczl.tcc.enums.CondicaoTraje;

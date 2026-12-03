@@ -24,9 +24,9 @@ import org.springframework.transaction.annotation.Transactional;
 
 import com.fasterxml.jackson.databind.ObjectMapper;
 
-import br.edu.fateczl.tcc.domain.Cliente;
-import br.edu.fateczl.tcc.domain.MedidaFeminina;
-import br.edu.fateczl.tcc.domain.MedidaMasculina;
+import br.edu.fateczl.tcc.domain.cliente.Cliente;
+import br.edu.fateczl.tcc.domain.medida.MedidaFeminina;
+import br.edu.fateczl.tcc.domain.medida.MedidaMasculina;
 import br.edu.fateczl.tcc.dto.feminina.MedidaFemininaRequest;
 import br.edu.fateczl.tcc.dto.feminina.MedidaFemininaUpdateRequest;
 import br.edu.fateczl.tcc.dto.masculina.MedidaMasculinaRequest;

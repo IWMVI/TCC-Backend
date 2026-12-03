@@ -10,8 +10,8 @@ import org.junit.jupiter.api.DisplayName;
 import org.junit.jupiter.api.Nested;
 import org.junit.jupiter.api.Test;
 
-import br.edu.fateczl.tcc.domain.Cliente;
-import br.edu.fateczl.tcc.domain.Endereco;
+import br.edu.fateczl.tcc.domain.cliente.Cliente;
+import br.edu.fateczl.tcc.domain.endereco.Endereco;
 import br.edu.fateczl.tcc.domain.factory.ClienteFactory;
 import br.edu.fateczl.tcc.dto.ClienteRequest;
 import br.edu.fateczl.tcc.dto.ClienteResponse;

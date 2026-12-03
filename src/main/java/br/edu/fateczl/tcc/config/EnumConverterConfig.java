@@ -25,8 +25,7 @@ public class EnumConverterConfig implements WebMvcConfigurer {
             if (!DisplayEnum.class.isAssignableFrom(targetType)) {
                 return null;
             }
-            Class enumType = targetType;
-            return source -> (T) EnumUtils.fromValue(enumType, source);
+            return source -> (T) EnumUtils.fromValue((Class) targetType, source);
         }
     }
 }

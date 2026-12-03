@@ -1,6 +1,6 @@
 package br.edu.fateczl.tcc.specification;
 
-import br.edu.fateczl.tcc.domain.Traje;
+import br.edu.fateczl.tcc.domain.traje.Traje;
 import br.edu.fateczl.tcc.enums.SexoEnum;
 import br.edu.fateczl.tcc.enums.StatusTraje;
 import br.edu.fateczl.tcc.enums.TamanhoTraje;

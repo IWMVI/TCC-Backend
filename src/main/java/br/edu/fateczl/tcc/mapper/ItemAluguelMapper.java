@@ -1,8 +1,8 @@
 package br.edu.fateczl.tcc.mapper;
 
-import br.edu.fateczl.tcc.domain.Aluguel;
-import br.edu.fateczl.tcc.domain.ItemAluguel;
-import br.edu.fateczl.tcc.domain.Traje;
+import br.edu.fateczl.tcc.domain.aluguel.Aluguel;
+import br.edu.fateczl.tcc.domain.aluguel.ItemAluguel;
+import br.edu.fateczl.tcc.domain.traje.Traje;
 import br.edu.fateczl.tcc.dto.aluguel.ItemAluguelRequest;
 import br.edu.fateczl.tcc.dto.aluguel.ItemAluguelResponse;
 import br.edu.fateczl.tcc.exception.ResourceNotFoundException;

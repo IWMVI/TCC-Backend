@@ -1,6 +1,6 @@
 package br.edu.fateczl.tcc.service;
 
-import br.edu.fateczl.tcc.domain.Cliente;
+import br.edu.fateczl.tcc.domain.cliente.Cliente;
 import br.edu.fateczl.tcc.dto.ClienteRequest;
 import br.edu.fateczl.tcc.dto.ClienteResponse;
 import br.edu.fateczl.tcc.exception.BusinessException;

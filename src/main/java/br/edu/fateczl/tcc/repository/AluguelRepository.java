@@ -1,6 +1,6 @@
 package br.edu.fateczl.tcc.repository;
 
-import br.edu.fateczl.tcc.domain.Aluguel;
+import br.edu.fateczl.tcc.domain.aluguel.Aluguel;
 import br.edu.fateczl.tcc.enums.StatusAluguel;
 import org.springframework.data.jpa.repository.EntityGraph;
 import org.springframework.data.jpa.repository.JpaRepository;

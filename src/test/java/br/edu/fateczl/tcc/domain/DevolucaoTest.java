@@ -1,5 +1,7 @@
 package br.edu.fateczl.tcc.domain;
 
+import br.edu.fateczl.tcc.domain.aluguel.Aluguel;
+import br.edu.fateczl.tcc.domain.devolucao.Devolucao;
 import br.edu.fateczl.tcc.util.DevolucaoDataBuilder;
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.DisplayName;

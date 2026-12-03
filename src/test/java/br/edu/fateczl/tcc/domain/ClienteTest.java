@@ -1,5 +1,7 @@
 package br.edu.fateczl.tcc.domain;
 
+import br.edu.fateczl.tcc.domain.cliente.Cliente;
+import br.edu.fateczl.tcc.domain.endereco.Endereco;
 import br.edu.fateczl.tcc.domain.factory.ClienteFactory;
 import br.edu.fateczl.tcc.enums.SexoEnum;
 import br.edu.fateczl.tcc.enums.SiglaEstados;
@@ -15,7 +17,7 @@ class ClienteTest {
     @Nested
     @DisplayName("Construtor e Getters")
     class ConstrutorTest {
-        
+
         @Test
         void deve_criar_cliente_com_construtor_vazio() {
             Cliente cliente = new Cliente();
@@ -25,8 +27,10 @@ class ClienteTest {
 
         @Test
         void deve_criar_cliente_com_construtor_completo() {
+            Cliente cliente = new Cliente();
             Endereco endereco = new Endereco("01001000", "Rua Teste", "100", "São Paulo", "Centro", SiglaEstados.SP, "Sala 1");
-            Cliente cliente = new Cliente("João", "12345678901", "joao@email.com", "11999999999", SexoEnum.MASCULINO, endereco);
+
+            cliente.atualizar("João", "12345678901", "joao@email.com", "11999999999", SexoEnum.MASCULINO, endereco);
 
             assertEquals("João", cliente.getNome());
             assertEquals("12345678901", cliente.getCpfCnpj());
@@ -39,7 +43,7 @@ class ClienteTest {
     @Nested
     @DisplayName("Método atualizar")
     class AtualizarTest {
-        
+
         @Test
         void deve_atualizar_dados_do_cliente() {
             Cliente cliente = new Cliente();
@@ -58,7 +62,7 @@ class ClienteTest {
     @Nested
     @DisplayName("Equals e HashCode")
     class EqualsHashCodeTest {
-        
+
         @Test
         void deve_ser_igual_quando_id_e_cpf_iguais() {
             Cliente c1 = ClienteFactory.criar().comId(1L).comCpfCnpj("12345678901").comNome("João").construir();
@@ -114,7 +118,7 @@ class ClienteTest {
     @Nested
     @DisplayName("ToString")
     class ToStringTest {
-        
+
         @Test
         void deve_gerar_to_string() {
             Cliente cliente = ClienteFactory.criar()
@@ -135,7 +139,7 @@ class ClienteTest {
     @Nested
     @DisplayName("Factory")
     class FactoryTest {
-        
+
         @Test
         void deve_criar_cliente_com_factory() {
             Cliente cliente = ClienteFactory.criar()

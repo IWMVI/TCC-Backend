@@ -1,10 +1,10 @@
 package br.edu.fateczl.tcc.controller;
 
-import br.edu.fateczl.tcc.domain.Aluguel;
-import br.edu.fateczl.tcc.domain.Cliente;
-import br.edu.fateczl.tcc.domain.Devolucao;
-import br.edu.fateczl.tcc.domain.ItemAluguel;
-import br.edu.fateczl.tcc.domain.Traje;
+import br.edu.fateczl.tcc.domain.aluguel.Aluguel;
+import br.edu.fateczl.tcc.domain.cliente.Cliente;
+import br.edu.fateczl.tcc.domain.devolucao.Devolucao;
+import br.edu.fateczl.tcc.domain.aluguel.ItemAluguel;
+import br.edu.fateczl.tcc.domain.traje.Traje;
 import br.edu.fateczl.tcc.dto.devolucao.DevolucaoRequest;
 import br.edu.fateczl.tcc.dto.devolucao.DevolucaoUpdateRequest;
 import br.edu.fateczl.tcc.dto.devolucao.ItemDevolucaoRequest;

@@ -1,10 +1,10 @@
 package br.edu.fateczl.tcc.service;
 
-import br.edu.fateczl.tcc.domain.Aluguel;
-import br.edu.fateczl.tcc.domain.Cliente;
-import br.edu.fateczl.tcc.domain.Endereco;
-import br.edu.fateczl.tcc.domain.ItemAluguel;
-import br.edu.fateczl.tcc.domain.Traje;
+import br.edu.fateczl.tcc.domain.aluguel.Aluguel;
+import br.edu.fateczl.tcc.domain.cliente.Cliente;
+import br.edu.fateczl.tcc.domain.endereco.Endereco;
+import br.edu.fateczl.tcc.domain.aluguel.ItemAluguel;
+import br.edu.fateczl.tcc.domain.traje.Traje;
 import br.edu.fateczl.tcc.exception.ResourceNotFoundException;
 import br.edu.fateczl.tcc.repository.AluguelRepository;
 import com.lowagie.text.Chunk;

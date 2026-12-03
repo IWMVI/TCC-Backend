@@ -1,6 +1,6 @@
 package br.edu.fateczl.tcc.repository;
 
-import br.edu.fateczl.tcc.domain.Devolucao;
+import br.edu.fateczl.tcc.domain.devolucao.Devolucao;
 import org.springframework.data.jpa.repository.JpaRepository;
 import org.springframework.data.jpa.repository.Query;
 import org.springframework.data.repository.query.Param;

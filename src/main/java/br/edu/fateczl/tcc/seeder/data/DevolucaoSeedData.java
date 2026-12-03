@@ -1,7 +1,7 @@
 package br.edu.fateczl.tcc.seeder.data;
 
-import br.edu.fateczl.tcc.domain.Aluguel;
-import br.edu.fateczl.tcc.domain.Devolucao;
+import br.edu.fateczl.tcc.domain.aluguel.Aluguel;
+import br.edu.fateczl.tcc.domain.devolucao.Devolucao;
 
 import java.math.BigDecimal;
 import java.util.ArrayList;

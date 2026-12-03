@@ -1,6 +1,6 @@
 package br.edu.fateczl.tcc.dto;
 
-import br.edu.fateczl.tcc.domain.Endereco;
+import br.edu.fateczl.tcc.domain.endereco.Endereco;
 
 import java.time.LocalDate;
 

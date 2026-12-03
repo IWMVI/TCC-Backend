@@ -1,6 +1,6 @@
 package br.edu.fateczl.tcc.controller;
 
-import br.edu.fateczl.tcc.domain.Traje;
+import br.edu.fateczl.tcc.domain.traje.Traje;
 import br.edu.fateczl.tcc.dto.traje.TrajeRequest;
 import br.edu.fateczl.tcc.repository.TrajeRepository;
 import br.edu.fateczl.tcc.util.TrajeDataBuilder;

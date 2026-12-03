@@ -1,7 +1,7 @@
 package br.edu.fateczl.tcc.mapper;
 
-import br.edu.fateczl.tcc.domain.Aluguel;
-import br.edu.fateczl.tcc.domain.Devolucao;
+import br.edu.fateczl.tcc.domain.aluguel.Aluguel;
+import br.edu.fateczl.tcc.domain.devolucao.Devolucao;
 import br.edu.fateczl.tcc.dto.devolucao.DevolucaoRequest;
 import br.edu.fateczl.tcc.dto.devolucao.DevolucaoResponse;
 import br.edu.fateczl.tcc.dto.devolucao.DevolucaoUpdateRequest;

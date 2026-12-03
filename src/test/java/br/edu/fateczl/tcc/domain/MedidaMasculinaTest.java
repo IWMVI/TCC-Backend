@@ -1,5 +1,7 @@
 package br.edu.fateczl.tcc.domain;
 
+import br.edu.fateczl.tcc.domain.cliente.Cliente;
+import br.edu.fateczl.tcc.domain.medida.MedidaMasculina;
 import br.edu.fateczl.tcc.enums.SexoEnum;
 import org.junit.jupiter.api.DisplayName;
 import org.junit.jupiter.api.Nested;
@@ -41,17 +43,17 @@ class MedidaMasculinaTest {
             LocalDate dataMedida = LocalDate.of(2024, 1, 15);
             Cliente cliente = criarCliente();
 
-            MedidaMasculina medida = new MedidaMasculina(
-                    1L,
-                    new BigDecimal("82.0"),
-                    new BigDecimal("62.0"),
-                    SexoEnum.MASCULINO,
-                    dataMedida,
-                    cliente,
-                    new BigDecimal("40.0"),
-                    new BigDecimal("45.0"),
-                    new BigDecimal("100.0")
-            );
+            MedidaMasculina medida = MedidaMasculina.builder()
+                    .id(1L)
+                    .cintura(new BigDecimal("82.0"))
+                    .manga(new BigDecimal("62.0"))
+                    .sexo(SexoEnum.MASCULINO)
+                    .dataMedida(dataMedida)
+                    .cliente(cliente)
+                    .colarinho(new BigDecimal("40.0"))
+                    .barra(new BigDecimal("45.0"))
+                    .torax(new BigDecimal("100.0"))
+                    .build();
 
             assertEquals(1L, medida.getId());
             assertEquals(new BigDecimal("82.0"), medida.getCintura());

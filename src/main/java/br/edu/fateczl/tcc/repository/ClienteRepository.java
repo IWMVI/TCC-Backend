@@ -1,6 +1,6 @@
 package br.edu.fateczl.tcc.repository;
 
-import br.edu.fateczl.tcc.domain.Cliente;
+import br.edu.fateczl.tcc.domain.cliente.Cliente;
 import org.springframework.data.domain.Page;
 import org.springframework.data.domain.Pageable;
 import org.springframework.data.jpa.repository.JpaRepository;

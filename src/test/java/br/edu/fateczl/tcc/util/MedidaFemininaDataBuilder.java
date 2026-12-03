@@ -1,7 +1,7 @@
 package br.edu.fateczl.tcc.util;
 
-import br.edu.fateczl.tcc.domain.Cliente;
-import br.edu.fateczl.tcc.domain.MedidaFeminina;
+import br.edu.fateczl.tcc.domain.cliente.Cliente;
+import br.edu.fateczl.tcc.domain.medida.MedidaFeminina;
 import br.edu.fateczl.tcc.dto.feminina.MedidaFemininaRequest;
 import br.edu.fateczl.tcc.dto.feminina.MedidaFemininaResponse;
 import br.edu.fateczl.tcc.dto.feminina.MedidaFemininaUpdateRequest;
