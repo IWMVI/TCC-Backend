@@ -21,6 +21,10 @@ import br.edu.fateczl.tcc.repository.AluguelRepository;
 import br.edu.fateczl.tcc.repository.ClienteRepository;
 import br.edu.fateczl.tcc.repository.ItemAluguelRepository;
 import br.edu.fateczl.tcc.repository.TrajeRepository;
+import br.edu.fateczl.tcc.service.aluguel.CalculadoraValorAluguel;
+import br.edu.fateczl.tcc.service.aluguel.DisponibilidadeAluguel;
+import br.edu.fateczl.tcc.service.aluguel.StatusPrazoAluguel;
+import br.edu.fateczl.tcc.service.devolucao.RegistroDevolucaoService;
 import br.edu.fateczl.tcc.util.AlugueisDataBuilder;
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.DisplayName;
@@ -28,7 +32,6 @@ import org.junit.jupiter.api.Nested;
 import org.junit.jupiter.api.Test;
 import org.junit.jupiter.api.extension.ExtendWith;
 import org.mockito.ArgumentCaptor;
-import org.mockito.InjectMocks;
 import org.mockito.Mock;
 import org.mockito.junit.jupiter.MockitoExtension;
 import org.springframework.data.jpa.domain.Specification;
@@ -158,7 +161,6 @@ class AluguelServiceTest {
     @Mock
     private DevolucaoService devolucaoService;
 
-    @InjectMocks
     private AluguelService service;
 
     private Cliente cliente;
@@ -166,6 +168,10 @@ class AluguelServiceTest {
 
     @BeforeEach
     void setUp() {
+        service = new AluguelService(aluguelRepository, clienteRepository, itemAluguelRepository,
+                new DisponibilidadeAluguel(trajeRepository, itemAluguelRepository),
+                new CalculadoraValorAluguel(), new StatusPrazoAluguel(aluguelRepository),
+                new RegistroDevolucaoService(aluguelRepository, trajeRepository, devolucaoService));
         cliente = AlugueisDataBuilder.umClienteExistente(CLIENTE_ID_DEFAULT);
         traje = AlugueisDataBuilder.umTrajeDisponivel(TRAJE_ID_DEFAULT);
     }
