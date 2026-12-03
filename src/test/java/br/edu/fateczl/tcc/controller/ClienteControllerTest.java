@@ -32,8 +32,8 @@ import static org.springframework.test.web.servlet.result.MockMvcResultMatchers.
 
 import com.fasterxml.jackson.databind.ObjectMapper;
 
-import br.edu.fateczl.tcc.dto.ClienteRequest;
-import br.edu.fateczl.tcc.dto.ClienteResponse;
+import br.edu.fateczl.tcc.dto.cliente.ClienteRequest;
+import br.edu.fateczl.tcc.dto.cliente.ClienteResponse;
 import br.edu.fateczl.tcc.exception.BusinessException;
 import br.edu.fateczl.tcc.service.ClienteService;
 import br.edu.fateczl.tcc.util.ClienteDataBuilder;

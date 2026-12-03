@@ -1,8 +1,8 @@
 package br.edu.fateczl.tcc.service;
 
 import br.edu.fateczl.tcc.domain.cliente.Cliente;
-import br.edu.fateczl.tcc.dto.ClienteRequest;
-import br.edu.fateczl.tcc.dto.ClienteResponse;
+import br.edu.fateczl.tcc.dto.cliente.ClienteRequest;
+import br.edu.fateczl.tcc.dto.cliente.ClienteResponse;
 import br.edu.fateczl.tcc.exception.BusinessException;
 import br.edu.fateczl.tcc.exception.ResourceNotFoundException;
 import br.edu.fateczl.tcc.repository.ClienteRepository;

@@ -1,7 +1,7 @@
 package br.edu.fateczl.tcc.seeder.data;
 
-import br.edu.fateczl.tcc.dto.ClienteRequest;
-import br.edu.fateczl.tcc.dto.EnderecoRequest;
+import br.edu.fateczl.tcc.dto.cliente.ClienteRequest;
+import br.edu.fateczl.tcc.dto.endereco.EnderecoRequest;
 import br.edu.fateczl.tcc.enums.SiglaEstados;
 
 import java.util.List;

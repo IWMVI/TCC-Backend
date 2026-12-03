@@ -1,5 +1,6 @@
-package br.edu.fateczl.tcc.dto;
+package br.edu.fateczl.tcc.dto.cliente;
 
+import br.edu.fateczl.tcc.dto.endereco.EnderecoRequest;
 import jakarta.validation.Valid;
 import jakarta.validation.constraints.*;
 

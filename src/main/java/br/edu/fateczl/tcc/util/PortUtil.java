@@ -1,7 +1,6 @@
 package br.edu.fateczl.tcc.util;
 
-import org.slf4j.Logger;
-import org.slf4j.LoggerFactory;
+import lombok.extern.slf4j.Slf4j;
 
 import java.io.BufferedReader;
 import java.io.IOException;
@@ -9,9 +8,8 @@ import java.io.InputStreamReader;
 import java.net.BindException;
 import java.net.ServerSocket;
 
+@Slf4j
 public final class PortUtil {
-
-    private static final Logger log = LoggerFactory.getLogger(PortUtil.class);
 
     private PortUtil() { }
 

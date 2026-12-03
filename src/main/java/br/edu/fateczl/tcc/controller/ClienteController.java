@@ -1,7 +1,7 @@
 package br.edu.fateczl.tcc.controller;
 
-import br.edu.fateczl.tcc.dto.ClienteRequest;
-import br.edu.fateczl.tcc.dto.ClienteResponse;
+import br.edu.fateczl.tcc.dto.cliente.ClienteRequest;
+import br.edu.fateczl.tcc.dto.cliente.ClienteResponse;
 import br.edu.fateczl.tcc.service.ClienteService;
 import io.swagger.v3.oas.annotations.Operation;
 import io.swagger.v3.oas.annotations.responses.ApiResponse;
