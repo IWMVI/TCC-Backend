@@ -1,17 +1,11 @@
 package br.edu.fateczl.tcc.service;
 
 import br.edu.fateczl.tcc.domain.aluguel.Aluguel;
-import br.edu.fateczl.tcc.domain.cliente.Cliente;
 import br.edu.fateczl.tcc.domain.aluguel.ItemAluguel;
-import br.edu.fateczl.tcc.dto.aluguel.AluguelFiltroRequest;
-import br.edu.fateczl.tcc.dto.aluguel.AluguelRequest;
-import br.edu.fateczl.tcc.dto.aluguel.AluguelResponse;
-import br.edu.fateczl.tcc.dto.aluguel.AluguelUpdateRequest;
-import br.edu.fateczl.tcc.dto.aluguel.ItemAluguelRequest;
+import br.edu.fateczl.tcc.domain.cliente.Cliente;
+import br.edu.fateczl.tcc.dto.aluguel.*;
 import br.edu.fateczl.tcc.dto.devolucao.DevolucaoRequest;
 import br.edu.fateczl.tcc.dto.devolucao.DevolucaoResponse;
-import br.edu.fateczl.tcc.specification.AluguelSpecification;
-import org.springframework.data.jpa.domain.Specification;
 import br.edu.fateczl.tcc.enums.StatusAluguel;
 import br.edu.fateczl.tcc.exception.BusinessException;
 import br.edu.fateczl.tcc.exception.ResourceNotFoundException;
@@ -23,8 +17,11 @@ import br.edu.fateczl.tcc.service.aluguel.CalculadoraValorAluguel;
 import br.edu.fateczl.tcc.service.aluguel.DisponibilidadeAluguel;
 import br.edu.fateczl.tcc.service.aluguel.StatusPrazoAluguel;
 import br.edu.fateczl.tcc.service.devolucao.RegistroDevolucaoService;
-import org.springframework.transaction.annotation.Transactional;
+import br.edu.fateczl.tcc.specification.AluguelSpecification;
+import lombok.RequiredArgsConstructor;
+import org.springframework.data.jpa.domain.Specification;
 import org.springframework.stereotype.Service;
+import org.springframework.transaction.annotation.Transactional;
 
 import java.math.BigDecimal;
 import java.util.ArrayList;
@@ -33,6 +30,7 @@ import java.util.EnumSet;
 import java.util.List;
 
 @Service
+@RequiredArgsConstructor
 public class AluguelService {
 
     private final AluguelRepository aluguelRepository;
@@ -47,23 +45,6 @@ public class AluguelService {
     private static final String RESOURCE_CLIENTE = "Cliente";
     private static final EnumSet<StatusAluguel> STATUS_EM_ANDAMENTO =
             EnumSet.of(StatusAluguel.ATIVO, StatusAluguel.ATRASO);
-
-    public AluguelService(AluguelRepository aluguelRepository,
-                          ClienteRepository clienteRepository,
-                          ItemAluguelRepository itemAluguelRepository,
-                          DisponibilidadeAluguel disponibilidade,
-                          CalculadoraValorAluguel calculadora,
-                          StatusPrazoAluguel statusPrazo,
-                          RegistroDevolucaoService registroDevolucao) {
-        this.aluguelRepository = aluguelRepository;
-        this.clienteRepository = clienteRepository;
-        this.itemAluguelRepository = itemAluguelRepository;
-        this.disponibilidade = disponibilidade;
-        this.calculadora = calculadora;
-        this.statusPrazo = statusPrazo;
-        this.registroDevolucao = registroDevolucao;
-    }
-
 
     // ===============================
     // CREATE
@@ -87,7 +68,6 @@ public class AluguelService {
         aluguelRepository.save(aluguel);
         return AluguelMapper.toResponse(aluguel);
     }
-
 
     // ===============================
     // UPDATE
@@ -129,7 +109,6 @@ public class AluguelService {
         return AluguelMapper.toResponse(aluguel);
     }
 
-
     // ===============================
     // READ - por ID
     // ===============================
@@ -141,7 +120,6 @@ public class AluguelService {
         return AluguelMapper.toResponse(aluguel);
     }
 
-
     // ===============================
     // READ - todos
     // ===============================
@@ -149,7 +127,6 @@ public class AluguelService {
     public List<AluguelResponse> listarTodos() {
         return mapearAlugueis(aluguelRepository.findAll());
     }
-
 
     // ===============================
     // READ - com filtros
@@ -166,7 +143,6 @@ public class AluguelService {
         return mapearAlugueis(aluguelRepository.findAll(specification));
     }
 
-
     // ===============================
     // READ - aluguel ativo por traje
     // ===============================
@@ -177,7 +153,6 @@ public class AluguelService {
         return AluguelMapper.toResponse(item.getAluguel());
     }
 
-
     // ===============================
     // DELETE
     // ===============================
@@ -186,15 +161,13 @@ public class AluguelService {
         aluguelRepository.delete(buscarAluguelOuFalhar(id));
     }
 
-
     // ===============================
-    // DEVOLUCAO
+    // DEVOLUÇÃO
     // ===============================
     @Transactional
     public DevolucaoResponse registrarDevolucao(Long aluguelId, DevolucaoRequest dto) {
         return registroDevolucao.registrarDevolucao(buscarAluguelOuFalhar(aluguelId), dto);
     }
-
 
     // ===============================
     // HELPERS
