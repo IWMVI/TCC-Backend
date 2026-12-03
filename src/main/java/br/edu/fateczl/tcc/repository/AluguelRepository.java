@@ -8,11 +8,12 @@ import org.springframework.data.jpa.repository.JpaSpecificationExecutor;
 import org.springframework.data.jpa.repository.Query;
 import org.springframework.data.repository.query.Param;
 
+import java.time.LocalDate;
 import java.util.List;
 import java.util.Optional;
 
 public interface AluguelRepository extends JpaRepository<Aluguel, Long>,
-                                           JpaSpecificationExecutor<Aluguel> {
+        JpaSpecificationExecutor<Aluguel> {
 
     List<Aluguel> findByClienteId(Long clienteId);
 
@@ -23,11 +24,17 @@ public interface AluguelRepository extends JpaRepository<Aluguel, Long>,
             @Param("clienteId") Long clienteId,
             @Param("status") StatusAluguel status);
 
-    @Query("SELECT a FROM aluguel a WHERE a.dataDevolucao < CURRENT_DATE AND a.status = :status")
-    List<Aluguel> findAlugueisAtrasados(@Param("status") StatusAluguel status);
+    @Query("SELECT a FROM aluguel a WHERE a.dataDevolucao < :hoje AND a.status = :status")
+    List<Aluguel> findAlugueisAtrasados(
+            @Param("status") StatusAluguel status,
+            @Param("hoje") LocalDate hoje
+    );
 
-    @Query("SELECT a FROM aluguel a WHERE a.dataDevolucao >= CURRENT_DATE AND a.status = :status")
-    List<Aluguel> findAlugueisComPrazoVigente(@Param("status") StatusAluguel status);
+    @Query("SELECT a FROM aluguel a WHERE a.dataDevolucao >= :hoje AND a.status = :status")
+    List<Aluguel> findAlugueisComPrazoVigente(
+            @Param("status") StatusAluguel status,
+            @Param("hoje") LocalDate hoje
+    );
 
     @Query("SELECT a FROM aluguel a JOIN FETCH a.cliente WHERE a.id = :id")
     Optional<Aluguel> findByIdWithCliente(@Param("id") Long id);

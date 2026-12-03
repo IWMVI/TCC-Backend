@@ -559,6 +559,28 @@ class AluguelServiceTest {
     class ListarTodos {
 
         @Test
+        void deve_sincronizar_status_dos_alugueis_listados() {
+            Aluguel vencido = AlugueisDataBuilder.umAluguel().buildEntity(cliente);
+            vencido.setStatus(StatusAluguel.ATIVO);
+            vencido.setDataDevolucao(LocalDate.now().minusDays(2));
+            Aluguel vigente = AlugueisDataBuilder.umAluguel().buildEntity(cliente);
+            vigente.setStatus(StatusAluguel.ATRASO);
+            vigente.setDataDevolucao(LocalDate.now().plusDays(2));
+            Aluguel concluido = AlugueisDataBuilder.umAluguel().buildEntity(cliente);
+            concluido.setStatus(StatusAluguel.CONCLUIDO);
+            concluido.setDataDevolucao(LocalDate.now().minusDays(2));
+            List<Aluguel> alugueis = List.of(vencido, vigente, concluido);
+            when(aluguelRepository.findAll()).thenReturn(alugueis);
+
+            List<AluguelResponse> respostas = service.listarTodos();
+
+            assertEquals(StatusAluguel.ATRASO, respostas.get(0).status());
+            assertEquals(StatusAluguel.ATIVO, respostas.get(1).status());
+            assertEquals(StatusAluguel.CONCLUIDO, respostas.get(2).status());
+            verify(aluguelRepository).saveAll(alugueis);
+        }
+
+        @Test
         @DisplayName("CT21 — V típico: existe pelo menos 1 aluguel")
         void ct21_deve_retornarLista_quando_existemAlugueis() {
             Aluguel aluguel = AlugueisDataBuilder.umAluguel().buildEntity(cliente);
@@ -670,6 +692,20 @@ class AluguelServiceTest {
     @Nested
     @DisplayName("Buscar aluguel ATIVO por traje — matriz TFS")
     class BuscarAtivoByTrajeId {
+
+        @Test
+        void deve_sincronizar_aluguel_vencido_do_traje() {
+            Aluguel aluguel = AlugueisDataBuilder.umAluguel().buildEntity(cliente);
+            aluguel.setStatus(StatusAluguel.ATIVO);
+            aluguel.setDataDevolucao(LocalDate.now().minusDays(2));
+            ItemAluguel item = ItemAluguel.builder().aluguel(aluguel).traje(traje).build();
+            when(itemAluguelRepository.findAtivoByTrajeId(TRAJE_ID_DEFAULT)).thenReturn(Optional.of(item));
+
+            AluguelResponse response = service.buscarAtivoByTrajeId(TRAJE_ID_DEFAULT);
+
+            assertEquals(StatusAluguel.ATRASO, response.status());
+            verify(aluguelRepository).save(aluguel);
+        }
 
         @Test
         @DisplayName("CT29 — V: existe item ATIVO para o traje")

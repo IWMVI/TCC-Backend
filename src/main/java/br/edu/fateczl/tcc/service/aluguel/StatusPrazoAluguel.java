@@ -3,28 +3,30 @@ package br.edu.fateczl.tcc.service.aluguel;
 import br.edu.fateczl.tcc.domain.aluguel.Aluguel;
 import br.edu.fateczl.tcc.enums.StatusAluguel;
 import br.edu.fateczl.tcc.repository.AluguelRepository;
+import lombok.RequiredArgsConstructor;
 import org.springframework.stereotype.Component;
 
 import java.time.LocalDate;
+import java.time.ZoneId;
 import java.util.List;
 
 @Component
+@RequiredArgsConstructor
 public class StatusPrazoAluguel {
     private final AluguelRepository aluguelRepository;
 
-    public StatusPrazoAluguel(AluguelRepository aluguelRepository) {
-        this.aluguelRepository = aluguelRepository;
-    }
+    private static final ZoneId FUSO = ZoneId.of("America/Sao_Paulo");
 
     public void sincronizarTodos() {
-        List<Aluguel> paraAtraso = aluguelRepository.findAlugueisAtrasados(StatusAluguel.ATIVO);
+        LocalDate hoje = LocalDate.now(FUSO);
+        List<Aluguel> paraAtraso = aluguelRepository.findAlugueisAtrasados(StatusAluguel.ATIVO, hoje);
         for (Aluguel aluguel : paraAtraso) {
             aluguel.setStatus(StatusAluguel.ATRASO);
         }
         if (!paraAtraso.isEmpty()) {
             aluguelRepository.saveAll(paraAtraso);
         }
-        List<Aluguel> paraReativar = aluguelRepository.findAlugueisComPrazoVigente(StatusAluguel.ATRASO);
+        List<Aluguel> paraReativar = aluguelRepository.findAlugueisComPrazoVigente(StatusAluguel.ATRASO, hoje);
         for (Aluguel aluguel : paraReativar) {
             aluguel.setStatus(StatusAluguel.ATIVO);
         }
@@ -40,7 +42,7 @@ public class StatusPrazoAluguel {
     }
 
     public void atualizar(Aluguel aluguel, LocalDate dataDevolucaoPrevista) {
-        if (dataDevolucaoPrevista.isBefore(LocalDate.now())) {
+        if (dataDevolucaoPrevista.isBefore(LocalDate.now(FUSO))) {
             aluguel.setStatus(StatusAluguel.ATRASO);
         } else if (aluguel.getStatus() == StatusAluguel.ATRASO) {
             aluguel.setStatus(StatusAluguel.ATIVO);

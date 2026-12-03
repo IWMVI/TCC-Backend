@@ -123,9 +123,14 @@ public class AluguelService {
     // ===============================
     // READ - todos
     // ===============================
-    @Transactional(readOnly = true)
+    @Transactional
     public List<AluguelResponse> listarTodos() {
-        return mapearAlugueis(aluguelRepository.findAll());
+        List<Aluguel> alugueis = aluguelRepository.findAll();
+        for (Aluguel aluguel : alugueis) {
+            statusPrazo.sincronizar(aluguel);
+        }
+        aluguelRepository.saveAll(alugueis);
+        return mapearAlugueis(alugueis);
     }
 
     // ===============================
@@ -146,11 +151,14 @@ public class AluguelService {
     // ===============================
     // READ - aluguel ativo por traje
     // ===============================
-    @Transactional(readOnly = true)
+    @Transactional
     public AluguelResponse buscarAtivoByTrajeId(Long trajeId) {
         ItemAluguel item = itemAluguelRepository.findAtivoByTrajeId(trajeId)
                 .orElseThrow(() -> new ResourceNotFoundException("Aluguel ativo para o traje", trajeId));
-        return AluguelMapper.toResponse(item.getAluguel());
+        Aluguel aluguel = item.getAluguel();
+        statusPrazo.sincronizar(aluguel);
+        aluguelRepository.save(aluguel);
+        return AluguelMapper.toResponse(aluguel);
     }
 
     // ===============================
