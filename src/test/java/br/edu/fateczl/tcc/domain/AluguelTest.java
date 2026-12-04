@@ -1,6 +1,7 @@
 package br.edu.fateczl.tcc.domain;
 
 import br.edu.fateczl.tcc.domain.aluguel.Aluguel;
+import br.edu.fateczl.tcc.domain.aluguel.ItemAluguel;
 import br.edu.fateczl.tcc.domain.cliente.Cliente;
 import br.edu.fateczl.tcc.enums.aluguel.StatusAluguel;
 import br.edu.fateczl.tcc.enums.aluguel.TipoOcasiao;
@@ -10,10 +11,14 @@ import org.junit.jupiter.api.Test;
 
 import java.math.BigDecimal;
 import java.time.LocalDate;
+import java.util.ArrayList;
+import java.util.List;
 
 import static org.junit.jupiter.api.Assertions.assertEquals;
 import static org.junit.jupiter.api.Assertions.assertNotEquals;
 import static org.junit.jupiter.api.Assertions.assertNotNull;
+import static org.junit.jupiter.api.Assertions.assertNotSame;
+import static org.junit.jupiter.api.Assertions.assertSame;
 import static org.junit.jupiter.api.Assertions.assertTrue;
 
 @DisplayName("Testes de Comportamento do Aluguel")
@@ -28,6 +33,8 @@ class AluguelTest {
         void deve_criar_aluguel_com_construtor_padrao() {
             Aluguel aluguel = new Aluguel();
             assertNotNull(aluguel);
+            assertNotNull(aluguel.getItens());
+            assertEquals(BigDecimal.ZERO, aluguel.getValorMulta());
         }
     }
 
@@ -160,6 +167,47 @@ class AluguelTest {
             aluguel.setCliente(cliente);
             assertEquals(cliente, aluguel.getCliente());
             assertEquals(10L, aluguel.getCliente().getId());
+        }
+    }
+
+    @Nested
+    @DisplayName("Builder")
+    class Builder_ {
+
+        @Test
+        @DisplayName("Deve preservar valores padrão dos campos")
+        void deve_preservar_valores_padrao_dos_campos() {
+            Aluguel aluguel = Aluguel.builder().build();
+
+            assertNotNull(aluguel.getItens());
+            assertEquals(BigDecimal.ZERO, aluguel.getValorMulta());
+        }
+
+        @Test
+        @DisplayName("Deve criar uma lista de itens independente para cada aluguel")
+        void deve_criar_lista_de_itens_independente_para_cada_aluguel() {
+            Aluguel primeiro = Aluguel.builder().build();
+            Aluguel segundo = Aluguel.builder().build();
+
+            assertNotSame(primeiro.getItens(), segundo.getItens());
+
+            primeiro.getItens().add(new ItemAluguel());
+            assertTrue(segundo.getItens().isEmpty());
+        }
+
+        @Test
+        @DisplayName("Deve respeitar valores fornecidos explicitamente")
+        void deve_respeitar_valores_fornecidos_explicitamente() {
+            List<ItemAluguel> itens = new ArrayList<>();
+            BigDecimal valorMulta = new BigDecimal("25.00");
+
+            Aluguel aluguel = Aluguel.builder()
+                    .itens(itens)
+                    .valorMulta(valorMulta)
+                    .build();
+
+            assertSame(itens, aluguel.getItens());
+            assertEquals(valorMulta, aluguel.getValorMulta());
         }
     }
 

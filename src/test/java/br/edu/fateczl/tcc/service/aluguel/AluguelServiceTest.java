@@ -25,6 +25,7 @@ import br.edu.fateczl.tcc.service.aluguel.AluguelService;
 import br.edu.fateczl.tcc.service.aluguel.CalculadoraValorAluguel;
 import br.edu.fateczl.tcc.service.aluguel.DisponibilidadeAluguel;
 import br.edu.fateczl.tcc.service.aluguel.StatusPrazoAluguel;
+import br.edu.fateczl.tcc.service.devolucao.DevolucaoService;
 import br.edu.fateczl.tcc.service.devolucao.RegistroDevolucaoService;
 import br.edu.fateczl.tcc.util.AlugueisDataBuilder;
 import org.junit.jupiter.api.BeforeEach;

@@ -71,6 +71,7 @@ src/main/java/br/edu/fateczl/tcc/
 │   ├── AluguelController.java
 │   ├── ClienteController.java
 │   ├── DevolucaoController.java
+│   ├── FinanceiroController.java
 │   ├── EnumController.java
 │   ├── ImagemController.java
 │   ├── MedidaController.java
@@ -80,6 +81,7 @@ src/main/java/br/edu/fateczl/tcc/
 │   ├── ClienteService.java
 │   ├── ContratoPdfService.java
 │   ├── DevolucaoService.java
+│   ├── FinanceiroService.java
 │   ├── ImagemService.java
 │   ├── MedidaService.java
 │   └── TrajeService.java
@@ -87,6 +89,7 @@ src/main/java/br/edu/fateczl/tcc/
 │   ├── AluguelRepository.java
 │   ├── ClienteRepository.java
 │   ├── DevolucaoRepository.java
+│   ├── FinanceiroRepository.java
 │   ├── ItemAluguelRepository.java
 │   ├── MedidaRepository.java
 │   ├── MedidaFemininaRepository.java
@@ -104,6 +107,7 @@ src/main/java/br/edu/fateczl/tcc/
 │   ├── Aluguel.java
 │   ├── Cliente.java
 │   ├── Devolucao.java
+│   ├── financeiro/                   # Financeiro e status/tipos de conta
 │   ├── Endereco.java                 # @Embeddable
 │   ├── ItemAluguel.java
 │   ├── Medida.java                   # Abstract (JOINED inheritance)
@@ -115,6 +119,7 @@ src/main/java/br/edu/fateczl/tcc/
 │   ├── ClienteRequest.java | ClienteResponse.java | EnderecoRequest.java
 │   ├── aluguel/                      # AluguelRequest/Response/UpdateRequest, ItemAluguelRequest/Response, AluguelFiltroRequest
 │   ├── devolucao/                    # DevolucaoRequest/Response/UpdateRequest, ItemDevolucaoRequest
+│   ├── financeiro/                   # Requests/Responses de contas e relatórios
 │   ├── traje/                        # TrajeRequest, TrajeResponse, PeriodoAlugadoResponse
 │   ├── masculina/                    # MedidaMasculinaRequest/Response/UpdateRequest
 │   └── feminina/                     # MedidaFemininaRequest/Response/UpdateRequest
@@ -207,6 +212,52 @@ A descrição interativa completa está no Swagger UI (seção 6). Resumo dos re
 |--------|--------------------|----------------------------------------------------------------|
 | `POST` | `/imagens/upload`  | Upload e conversão para Base64                                 |
 | `GET`  | `/enums/{nome}`    | Listar valores de um enum (ex.: `tipoTraje`, `corTraje`)       |
+
+### Financeiro (`/financeiro`)
+
+| Método | Endpoint                                      | Descrição                                      |
+|--------|-----------------------------------------------|------------------------------------------------|
+| `POST` | `/financeiro/contas-pagar`                    | Criar conta a pagar                            |
+| `GET`  | `/financeiro/contas-pagar`                    | Listar contas a pagar                          |
+| `GET`  | `/financeiro/contas-pagar/{id}`               | Buscar conta a pagar                           |
+| `PUT`  | `/financeiro/contas-pagar/{id}`               | Atualizar conta a pagar em aberto              |
+| `DELETE` | `/financeiro/contas-pagar/{id}`             | Excluir conta a pagar em aberto                |
+| `POST` | `/financeiro/contas-pagar/{id}/liquidacao`    | Liquidar conta a pagar                         |
+| `POST` | `/financeiro/contas-receber`                  | Criar conta a receber                          |
+| `GET`  | `/financeiro/contas-receber`                  | Listar contas a receber                        |
+| `GET`  | `/financeiro/contas-receber/{id}`             | Buscar conta a receber                         |
+| `PUT`  | `/financeiro/contas-receber/{id}`             | Atualizar conta a receber em aberto            |
+| `DELETE` | `/financeiro/contas-receber/{id}`           | Excluir conta a receber em aberto              |
+| `POST` | `/financeiro/contas-receber/{id}/liquidacao`  | Liquidar conta a receber                       |
+| `GET`  | `/financeiro/visao-geral`                     | Indicadores financeiros do mês atual           |
+| `GET`  | `/financeiro/fluxo-caixa?inicio=&fim=`        | Fluxo mensal para um intervalo de datas        |
+
+As contas a pagar recebem `fornecedor`, `descricao`, `valor` e `dataVencimento`. As contas a receber recebem `clienteId`, `descricao`, `valor` e `dataVencimento`, com `aluguelId` opcional; quando informado, o aluguel deve pertencer ao mesmo cliente. Valores devem ser positivos, com no máximo duas casas decimais. O vencimento pode estar no passado para registrar pendências já atrasadas.
+
+```json
+{
+  "fornecedor": "Tecidos Bella Vista",
+  "descricao": "Compra de tecidos",
+  "valor": 1280.00,
+  "dataVencimento": "2026-12-05"
+}
+```
+
+Para quitar, envie `POST /financeiro/contas-pagar/{id}/liquidacao` ou `POST /financeiro/contas-receber/{id}/liquidacao` com `{"dataLiquidacao":"2026-12-03"}`; o corpo pode ser omitido para usar a data atual. Não são aceitas datas futuras. Contas liquidadas não podem ser alteradas, excluídas nem liquidadas novamente. A situação retornada é calculada: `PENDENTE` até o vencimento, `ATRASADA` após o vencimento e `LIQUIDADA` após a liquidação.
+
+Os indicadores e o fluxo consideram somente lançamentos liquidados e agrupam pela data efetiva de liquidação. A visão geral calcula receita e despesas no mês atual, saldo líquido (receita menos despesas) e o total de contas a receber vencidas ainda não liquidadas. No fluxo, `inicio` e `fim` são datas ISO (`yyyy-MM-dd`), inclusivas; a resposta inclui todos os meses atravessados, inclusive os sem movimento.
+
+#### Exemplo — Conta a receber vinculada a aluguel
+
+```json
+{
+  "clienteId": 42,
+  "aluguelId": 104,
+  "descricao": "Aluguel do traje",
+  "valor": 450.00,
+  "dataVencimento": "2026-12-08"
+}
+```
 
 #### Exemplo — Criar Cliente (POST /clientes)
 

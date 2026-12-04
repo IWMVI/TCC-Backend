@@ -441,7 +441,5 @@ sequenceDiagram
 
 ## 9. Para onde ir a partir daqui
 
-- Backlog de evolução técnica: `possiveis-melhorias.md` (na raiz do projeto).
-- Convenções de desenvolvimento: `CLAUDE.md` (na raiz, voltado à automação de IDE).
 - Configuração de cobertura/mutação: `build.gradle` (blocos `jacoco`, `jacocoTestCoverageVerification`, `pitest`).
 - Runbook local: `README.md` (setup com `.env` + `docker compose up -d` + `./gradlew bootRun`).

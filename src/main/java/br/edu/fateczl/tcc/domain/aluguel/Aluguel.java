@@ -4,10 +4,7 @@ import br.edu.fateczl.tcc.domain.cliente.Cliente;
 import br.edu.fateczl.tcc.enums.aluguel.StatusAluguel;
 import br.edu.fateczl.tcc.enums.aluguel.TipoOcasiao;
 import jakarta.persistence.*;
-import lombok.EqualsAndHashCode;
-import lombok.Getter;
-import lombok.Setter;
-import lombok.ToString;
+import lombok.*;
 import lombok.experimental.SuperBuilder;
 
 import java.math.BigDecimal;
@@ -20,6 +17,8 @@ import java.util.List;
 @ToString
 @SuperBuilder
 @EqualsAndHashCode
+@NoArgsConstructor
+@AllArgsConstructor
 @Table(name = "aluguel")
 @Entity(name = "aluguel")
 public class Aluguel {
@@ -44,6 +43,7 @@ public class Aluguel {
     private BigDecimal valorDesconto;
 
     @Column(precision = 8, scale = 2, nullable = false)
+    @Builder.Default
     private BigDecimal valorMulta = BigDecimal.ZERO;
 
     @Column(length = 200)
@@ -62,22 +62,23 @@ public class Aluguel {
     private Cliente cliente;
 
     @OneToMany(mappedBy = "aluguel", fetch = FetchType.LAZY, cascade = CascadeType.ALL, orphanRemoval = true)
+    @Builder.Default
     private List<ItemAluguel> itens = new ArrayList<>();
 
-
-    public Aluguel() {
-    }
-
-    public Aluguel(Long id, LocalDate dataAluguel, LocalDate dataRetirada, LocalDate dataDevolucao, BigDecimal valorTotal, BigDecimal valorDesconto, String observacoes, StatusAluguel status, TipoOcasiao ocasiao, Cliente cliente) {
+    public Aluguel(Long id, LocalDate dataAluguel, LocalDate dataRetirada, LocalDate dataDevolucao,
+                   BigDecimal valorTotal, BigDecimal valorDesconto, String observacoes,
+                   StatusAluguel status, TipoOcasiao ocasiao, Cliente cliente) {
         this.id = id;
         this.dataAluguel = dataAluguel;
         this.dataRetirada = dataRetirada;
         this.dataDevolucao = dataDevolucao;
         this.valorTotal = valorTotal;
         this.valorDesconto = valorDesconto;
+        this.valorMulta = BigDecimal.ZERO;
         this.observacoes = observacoes;
         this.status = status;
         this.ocasiao = ocasiao;
         this.cliente = cliente;
+        this.itens = new ArrayList<>();
     }
 }
