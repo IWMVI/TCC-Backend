@@ -10,6 +10,7 @@ import jakarta.persistence.FetchType;
 import jakarta.persistence.GeneratedValue;
 import jakarta.persistence.GenerationType;
 import jakarta.persistence.Id;
+import jakarta.persistence.Index;
 import jakarta.persistence.JoinColumn;
 import jakarta.persistence.ManyToOne;
 import jakarta.persistence.Table;
@@ -25,7 +26,10 @@ import java.time.LocalDate;
 @Setter
 @Entity
 @NoArgsConstructor
-@Table(name = "conta_financeira")
+@Table(name = "conta_financeira", indexes = {
+        @Index(name = "idx_financeiro_tipo_data_vencimento", columnList = "tipo, data_vencimento"),
+        @Index(name = "idx_financeiro_tipo_data_liquidacao_vencimento", columnList = "tipo, data_liquidacao, data_vencimento")
+})
 public class Financeiro {
 
     @Id

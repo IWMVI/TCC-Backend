@@ -1,8 +1,9 @@
 package br.edu.fateczl.tcc.service.aluguel;
 
+import br.edu.fateczl.tcc.config.CacheNames;
 import br.edu.fateczl.tcc.domain.aluguel.Aluguel;
-import br.edu.fateczl.tcc.domain.cliente.Cliente;
 import br.edu.fateczl.tcc.domain.aluguel.ItemAluguel;
+import br.edu.fateczl.tcc.domain.cliente.Cliente;
 import br.edu.fateczl.tcc.domain.traje.Traje;
 import br.edu.fateczl.tcc.dto.aluguel.AluguelFiltroRequest;
 import br.edu.fateczl.tcc.dto.aluguel.AluguelRequest;
@@ -11,20 +12,16 @@ import br.edu.fateczl.tcc.dto.aluguel.AluguelUpdateRequest;
 import br.edu.fateczl.tcc.dto.devolucao.DevolucaoRequest;
 import br.edu.fateczl.tcc.dto.devolucao.DevolucaoResponse;
 import br.edu.fateczl.tcc.dto.devolucao.ItemDevolucaoRequest;
-import br.edu.fateczl.tcc.enums.traje.CondicaoTraje;
 import br.edu.fateczl.tcc.enums.aluguel.StatusAluguel;
-import br.edu.fateczl.tcc.enums.traje.StatusTraje;
 import br.edu.fateczl.tcc.enums.aluguel.TipoOcasiao;
+import br.edu.fateczl.tcc.enums.traje.CondicaoTraje;
+import br.edu.fateczl.tcc.enums.traje.StatusTraje;
 import br.edu.fateczl.tcc.exception.BusinessException;
 import br.edu.fateczl.tcc.exception.ResourceNotFoundException;
 import br.edu.fateczl.tcc.repository.AluguelRepository;
 import br.edu.fateczl.tcc.repository.ClienteRepository;
 import br.edu.fateczl.tcc.repository.ItemAluguelRepository;
 import br.edu.fateczl.tcc.repository.TrajeRepository;
-import br.edu.fateczl.tcc.service.aluguel.AluguelService;
-import br.edu.fateczl.tcc.service.aluguel.CalculadoraValorAluguel;
-import br.edu.fateczl.tcc.service.aluguel.DisponibilidadeAluguel;
-import br.edu.fateczl.tcc.service.aluguel.StatusPrazoAluguel;
 import br.edu.fateczl.tcc.service.devolucao.DevolucaoService;
 import br.edu.fateczl.tcc.service.devolucao.RegistroDevolucaoService;
 import br.edu.fateczl.tcc.util.AlugueisDataBuilder;
@@ -36,6 +33,7 @@ import org.junit.jupiter.api.extension.ExtendWith;
 import org.mockito.ArgumentCaptor;
 import org.mockito.Mock;
 import org.mockito.junit.jupiter.MockitoExtension;
+import org.springframework.cache.concurrent.ConcurrentMapCacheManager;
 import org.springframework.data.jpa.domain.Specification;
 
 import java.math.BigDecimal;
@@ -43,18 +41,11 @@ import java.time.LocalDate;
 import java.util.List;
 import java.util.Optional;
 
-import static br.edu.fateczl.tcc.util.AlugueisDataBuilder.ALUGUEL_ID_DEFAULT;
-import static br.edu.fateczl.tcc.util.AlugueisDataBuilder.CLIENTE_ID_DEFAULT;
-import static br.edu.fateczl.tcc.util.AlugueisDataBuilder.TRAJE_ID_DEFAULT;
-import static org.junit.jupiter.api.Assertions.assertEquals;
-import static org.junit.jupiter.api.Assertions.assertNotNull;
-import static org.junit.jupiter.api.Assertions.assertThrows;
-import static org.junit.jupiter.api.Assertions.assertTrue;
+import static br.edu.fateczl.tcc.util.AlugueisDataBuilder.*;
+import static org.junit.jupiter.api.Assertions.*;
 import static org.mockito.ArgumentMatchers.any;
 import static org.mockito.ArgumentMatchers.eq;
-import static org.mockito.Mockito.never;
-import static org.mockito.Mockito.verify;
-import static org.mockito.Mockito.when;
+import static org.mockito.Mockito.*;
 
 /**
  * TFS — Teste Funcional Sistemático.
@@ -173,7 +164,8 @@ class AluguelServiceTest {
         service = new AluguelService(aluguelRepository, clienteRepository, itemAluguelRepository,
                 new DisponibilidadeAluguel(trajeRepository, itemAluguelRepository),
                 new CalculadoraValorAluguel(), new StatusPrazoAluguel(aluguelRepository),
-                new RegistroDevolucaoService(aluguelRepository, trajeRepository, devolucaoService));
+                new RegistroDevolucaoService(aluguelRepository, trajeRepository, devolucaoService,
+                        new ConcurrentMapCacheManager(CacheNames.TRAJE)));
         cliente = AlugueisDataBuilder.umClienteExistente(CLIENTE_ID_DEFAULT);
         traje = AlugueisDataBuilder.umTrajeDisponivel(TRAJE_ID_DEFAULT);
     }

@@ -14,5 +14,12 @@ services:
     restart: unless-stopped
     command: --default-authentication-plugin=mysql_native_password
 
+  redis:
+    image: redis:7-alpine
+    container_name: tcc-redis
+    ports:
+      - "6379:6379"
+    restart: unless-stopped
+
 volumes:
   mysql_data:

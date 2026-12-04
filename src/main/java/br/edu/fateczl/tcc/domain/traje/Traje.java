@@ -23,7 +23,9 @@ import java.time.LocalDateTime;
 @EqualsAndHashCode
 @NoArgsConstructor
 @AllArgsConstructor
-@Table(name = "traje")
+@Table(name = "traje", indexes = {
+        @Index(name = "idx_traje_status", columnList = "status")
+})
 @Entity(name = "traje")
 public class Traje {
 

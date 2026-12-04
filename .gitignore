@@ -40,3 +40,7 @@ out/
 .env
 .env.local
 .env.*.local
+
+### Superpowers (subagent-driven-development scratch workspace) ###
+.superpowers/
+/docs/superpowers/

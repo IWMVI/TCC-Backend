@@ -1,5 +1,6 @@
 package br.edu.fateczl.tcc.service.traje;
 
+import br.edu.fateczl.tcc.config.CacheNames;
 import br.edu.fateczl.tcc.domain.traje.Traje;
 import br.edu.fateczl.tcc.dto.traje.PeriodoAlugadoResponse;
 import br.edu.fateczl.tcc.dto.traje.TrajeRequest;
@@ -13,6 +14,9 @@ import br.edu.fateczl.tcc.mapper.TrajeMapper;
 import br.edu.fateczl.tcc.repository.ItemAluguelRepository;
 import br.edu.fateczl.tcc.repository.TrajeRepository;
 import br.edu.fateczl.tcc.specification.TrajeSpecification;
+import org.springframework.cache.annotation.CacheEvict;
+import org.springframework.cache.annotation.Cacheable;
+import org.springframework.cache.annotation.Caching;
 import org.springframework.data.domain.Page;
 import org.springframework.data.domain.Pageable;
 import org.springframework.data.jpa.domain.Specification;
@@ -46,6 +50,7 @@ public class TrajeService {
     // ===============================
     // READ - por ID
     // ===============================
+    @Cacheable(cacheNames = CacheNames.TRAJE, key = "#id")
     public TrajeResponse buscarPorId(Long id) {
         return TrajeMapper.toResponse(buscarOuFalhar(id));
     }
@@ -119,6 +124,10 @@ public class TrajeService {
     // ===============================
     // UPDATE
     // ===============================
+    @Caching(evict = {
+            @CacheEvict(cacheNames = CacheNames.TRAJE, key = "#id"),
+            @CacheEvict(cacheNames = CacheNames.TRAJE_IMAGEM, key = "#id")
+    })
     public TrajeResponse atualizar(Long id, TrajeRequest dto) {
         Traje traje = buscarOuFalhar(id);
         TrajeMapper.updateEntity(traje, dto);
@@ -129,6 +138,10 @@ public class TrajeService {
     // ===============================
     // DELETE
     // ===============================
+    @Caching(evict = {
+            @CacheEvict(cacheNames = CacheNames.TRAJE, key = "#id"),
+            @CacheEvict(cacheNames = CacheNames.TRAJE_IMAGEM, key = "#id")
+    })
     public void deletar(Long id) {
         trajeRepository.delete(buscarOuFalhar(id));
     }

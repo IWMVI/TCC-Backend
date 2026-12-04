@@ -1,5 +1,6 @@
 package br.edu.fateczl.tcc.service.devolucao;
 
+import br.edu.fateczl.tcc.config.CacheNames;
 import br.edu.fateczl.tcc.domain.aluguel.Aluguel;
 import br.edu.fateczl.tcc.domain.traje.Traje;
 import br.edu.fateczl.tcc.dto.devolucao.DevolucaoRequest;
@@ -11,6 +12,8 @@ import br.edu.fateczl.tcc.exception.BusinessException;
 import br.edu.fateczl.tcc.exception.ResourceNotFoundException;
 import br.edu.fateczl.tcc.repository.AluguelRepository;
 import br.edu.fateczl.tcc.repository.TrajeRepository;
+import org.springframework.cache.Cache;
+import org.springframework.cache.CacheManager;
 import org.springframework.stereotype.Service;
 
 import java.math.BigDecimal;
@@ -22,16 +25,19 @@ public class RegistroDevolucaoService {
     private final AluguelRepository aluguelRepository;
     private final TrajeRepository trajeRepository;
     private final DevolucaoService devolucaoService;
+    private final CacheManager cacheManager;
 
     private static final EnumSet<StatusAluguel> STATUS_EM_ANDAMENTO =
             EnumSet.of(StatusAluguel.ATIVO, StatusAluguel.ATRASO);
 
     public RegistroDevolucaoService(AluguelRepository aluguelRepository,
                                     TrajeRepository trajeRepository,
-                                    DevolucaoService devolucaoService) {
+                                    DevolucaoService devolucaoService,
+                                    CacheManager cacheManager) {
         this.aluguelRepository = aluguelRepository;
         this.trajeRepository = trajeRepository;
         this.devolucaoService = devolucaoService;
+        this.cacheManager = cacheManager;
     }
 
     public DevolucaoResponse registrarDevolucao(Aluguel aluguel, DevolucaoRequest dto) {
@@ -46,6 +52,10 @@ public class RegistroDevolucaoService {
                 traje.setCondicao(itemDto.condicao());
                 traje.setStatus(StatusTraje.DISPONIVEL);
                 trajeRepository.save(traje);
+                Cache cache = cacheManager.getCache(CacheNames.TRAJE);
+                if (cache != null) {
+                    cache.evict(itemDto.trajeId());
+                }
             }
         }
 

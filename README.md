@@ -25,7 +25,8 @@ Sistema de locação de trajes formais (Locadora de Trajes a Rigor), desenvolvid
     - [11.6 Resumo da Integração](#116-resumo-da-integração)
 12. [Banco de Dados](#12-banco-de-dados)
     - [12.1 MySQL](#121-mysql)
-    - [12.2 HikariCP — Pool de Conexões](#122-hikaricp--pool-de-conexões)
+    - [12.2 Migrations com Flyway](#122-migrations-com-flyway)
+    - [12.3 HikariCP — Pool de Conexões](#123-hikaricp--pool-de-conexões)
 
 ---
 
@@ -51,6 +52,7 @@ O **Locadora de Trajes a Rigor** é um sistema backend para gerenciamento de loc
 | Spring Security  | 6.4.x     | Segurança da API                       |
 | Hibernate        | 6.6.x     | ORM (Object-Relational Mapping)       |
 | MySQL            | 8.0       | Banco de dados relacional              |
+| Flyway           | (via Spring Boot) | Versionamento e aplicação do schema |
 | HikariCP         | 5.1.0     | Pool de conexões                       |
 | Gradle           | 8.x       | Build tool                            |
 | Java Dotenv      | 5.2.2     | Carregamento de variáveis de ambiente |
@@ -742,6 +744,7 @@ O projeto utiliza **MySQL 8.0** como banco de dados relacional.
 | `Aluguel`         | `aluguel`          | Registro de aluguéis            |
 | `ItemAluguel`     | `item_aluguel`     | Itens (trajes) de cada aluguel  |
 | `Devolucao`       | `devolucao`        | Registro de devoluções e multas |
+| `Financeiro`      | `conta_financeira` | Contas a pagar e receber        |
 
 #### Relacionamentos
 
@@ -764,7 +767,25 @@ MedidaFeminina  MedidaMasculina
 
 ---
 
-### 12.2 HikariCP — Pool de Conexões
+### 12.2 Migrations com Flyway
+
+O schema é versionado em `src/main/resources/db/migration`. Em um banco vazio, o Flyway aplica `V1__schema_inicial.sql` automaticamente durante a inicialização da aplicação; depois, o Hibernate usa `ddl-auto: validate` para conferir os mapeamentos sem alterar o banco.
+
+Para evoluir o schema, crie uma nova migration versionada, por exemplo `V2__adiciona_campo_x.sql`. Não altere uma migration já aplicada em ambientes compartilhados: o Flyway valida o checksum e migrations aplicadas são tratadas como imutáveis.
+
+#### Banco existente
+
+O baseline automático está desativado. Assim, um banco preenchido sem histórico do Flyway não será marcado como migrado silenciosamente. Antes de adotar o esquema, faça backup e compare tabelas, colunas, índices e chaves estrangeiras do banco com `V1__schema_inicial.sql`. Se o esquema existente for exatamente compatível, registre o baseline explicitamente com o Flyway CLI, apontando para a conexão do banco e usando a versão `1` (a migration inicial será considerada aplicada, não executada):
+
+```bash
+flyway -url="jdbc:mysql://${DB_HOST}:${DB_PORT}/${DB_NAME}" \
+  -user="${DB_USERNAME}" -password="${DB_PASSWORD}" \
+  -baselineVersion=1 baseline
+```
+
+Não faça baseline em um esquema divergente; concilie as diferenças com backup e uma estratégia de adoção própria antes de iniciar a aplicação.
+
+### 12.3 HikariCP — Pool de Conexões
 
 #### O que é um Pool de Conexões?
 

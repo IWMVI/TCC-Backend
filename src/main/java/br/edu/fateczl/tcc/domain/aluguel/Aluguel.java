@@ -19,7 +19,10 @@ import java.util.List;
 @EqualsAndHashCode
 @NoArgsConstructor
 @AllArgsConstructor
-@Table(name = "aluguel")
+@Table(name = "aluguel", indexes = {
+        @Index(name = "idx_aluguel_status", columnList = "status"),
+        @Index(name = "idx_aluguel_status_data_devolucao", columnList = "status, data_devolucao")
+})
 @Entity(name = "aluguel")
 public class Aluguel {
 

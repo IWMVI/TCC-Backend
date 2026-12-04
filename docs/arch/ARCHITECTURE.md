@@ -25,6 +25,7 @@ O sistema gerencia o ciclo de vida de aluguéis de trajes formais:
 | Persistência | Hibernate / Spring Data JPA            |
 | Banco prod | MySQL 8 (via `docker-compose`)            |
 | Banco test | H2 in-memory (perfil `test`)              |
+| Schema | Flyway migrations; Hibernate apenas valida (`ddl-auto: validate`) |
 | Build      | Gradle (Kotlin/Groovy DSL)                |
 | Docs API   | springdoc-openapi 2.x                     |
 | Testes     | JUnit 5, Mockito, MockMvc, Cucumber       |
@@ -140,14 +141,14 @@ Cada decisão é descrita como **Contexto → Decisão → Consequências**, no 
   - Toda navegação de relacionamento LAZY fora da transação quebra. **Isso é intencional** — sinaliza que o mapper/controller está acessando algo que o service deveria ter trazido.
   - Custo: cuidado adicional ao escrever mappers (ver 3.2).
 
-### 3.10 Schema via `ddl-auto: update` (sem migrations)
+### 3.10 Schema versionado com Flyway
 
-- **Contexto:** projeto acadêmico, schema evolui rápido durante o desenvolvimento.
-- **Decisão:** deixar o Hibernate atualizar o schema (`spring.jpa.hibernate.ddl-auto: update`).
+- **Contexto:** atualizações automáticas do Hibernate não deixam histórico revisável do schema e podem ocultar divergências entre ambientes.
+- **Decisão:** versionar alterações em `src/main/resources/db/migration` e aplicar migrations com Flyway na inicialização; Hibernate fica em `ddl-auto: validate`. A migration inicial cria as nove tabelas de domínio e índices existentes.
 - **Consequências:**
-  - Iteração rápida, sem fricção.
-  - Sem rastro versionado das mudanças, sem rollback, schema de produção vira caixa-preta.
-  - **Direção declarada:** adotar Flyway antes de qualquer deploy real (`possiveis-melhorias.md` 4.1).
+  - Cada ambiente registra as versões aplicadas em `flyway_schema_history`; migrations aplicadas não devem ser editadas.
+  - Banco novo recebe V1 automaticamente; banco legado exige backup, comparação e baseline manual explícito na versão 1 — `baseline-on-migrate` permanece desativado para evitar adoção silenciosa.
+  - Testes de integração usam H2 com a mesma migration e validam o schema via Hibernate.
 
 ### 3.11 Estratégia de testes em três camadas
 
@@ -199,7 +200,7 @@ Cada decisão é descrita como **Contexto → Decisão → Consequências**, no 
 ## 5. Dependências externas e configuração
 
 - **`.env`** (carregado por `io.github.cdimascio:java-dotenv` em `TccApplication`) fornece `DB_USERNAME`, `DB_PASSWORD`, `DB_HOST`, etc. Há um `.env.example` para servir de template.
-- **Perfis:** `default` (MySQL via `.env`) e `test` (H2 in-memory + `ddl-auto: create-drop`, em `src/test/resources/application-test.yaml`).
+- **Perfis:** `default` (MySQL via `.env`) e `test` (H2 in-memory com migrations Flyway e `ddl-auto: validate`, em `src/main/resources/application-test.yml`).
 - **Swagger/OpenAPI:** `SwaggerConfig` define o título e a descrição da API. UI em `/swagger-ui.html`. Documentação por operação ainda é parcial — ver `possiveis-melhorias.md` 7.1.
 - **CORS:** lista de origens dev definida em `SecurityConfig`. Não há separação por perfil.
 

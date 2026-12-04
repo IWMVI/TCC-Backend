@@ -1,5 +1,6 @@
 package br.edu.fateczl.tcc.service.financeiro;
 
+import br.edu.fateczl.tcc.config.CacheNames;
 import br.edu.fateczl.tcc.domain.aluguel.Aluguel;
 import br.edu.fateczl.tcc.domain.cliente.Cliente;
 import br.edu.fateczl.tcc.domain.financeiro.Financeiro;
@@ -18,6 +19,9 @@ import br.edu.fateczl.tcc.repository.AluguelRepository;
 import br.edu.fateczl.tcc.repository.ClienteRepository;
 import br.edu.fateczl.tcc.repository.FinanceiroRepository;
 import lombok.RequiredArgsConstructor;
+import org.springframework.cache.annotation.CacheEvict;
+import org.springframework.cache.annotation.Cacheable;
+import org.springframework.cache.annotation.Caching;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
 
@@ -46,6 +50,10 @@ public class FinanceiroService {
     private final Clock clock;
 
     @Transactional
+    @Caching(evict = {
+            @CacheEvict(cacheNames = CacheNames.FINANCEIRO_VISAO_GERAL, allEntries = true),
+            @CacheEvict(cacheNames = CacheNames.FINANCEIRO_FLUXO_CAIXA, allEntries = true)
+    })
     public ContaPagarResponse criarContaPagar(ContaPagarRequest request) {
         Financeiro conta = new Financeiro();
         conta.setTipo(TipoContaFinanceira.PAGAR);
@@ -54,6 +62,10 @@ public class FinanceiroService {
     }
 
     @Transactional
+    @Caching(evict = {
+            @CacheEvict(cacheNames = CacheNames.FINANCEIRO_VISAO_GERAL, allEntries = true),
+            @CacheEvict(cacheNames = CacheNames.FINANCEIRO_FLUXO_CAIXA, allEntries = true)
+    })
     public ContaPagarResponse atualizarContaPagar(Long id, ContaPagarRequest request) {
         Financeiro conta = buscarConta(id, TipoContaFinanceira.PAGAR);
         validarNaoLiquidada(conta);
@@ -75,6 +87,10 @@ public class FinanceiroService {
     }
 
     @Transactional
+    @Caching(evict = {
+            @CacheEvict(cacheNames = CacheNames.FINANCEIRO_VISAO_GERAL, allEntries = true),
+            @CacheEvict(cacheNames = CacheNames.FINANCEIRO_FLUXO_CAIXA, allEntries = true)
+    })
     public void deletarContaPagar(Long id) {
         Financeiro conta = buscarConta(id, TipoContaFinanceira.PAGAR);
         validarNaoLiquidada(conta);
@@ -82,6 +98,10 @@ public class FinanceiroService {
     }
 
     @Transactional
+    @Caching(evict = {
+            @CacheEvict(cacheNames = CacheNames.FINANCEIRO_VISAO_GERAL, allEntries = true),
+            @CacheEvict(cacheNames = CacheNames.FINANCEIRO_FLUXO_CAIXA, allEntries = true)
+    })
     public ContaPagarResponse liquidarContaPagar(Long id, LocalDate dataLiquidacao) {
         Financeiro conta = buscarContaParaLiquidacao(id, TipoContaFinanceira.PAGAR);
         liquidar(conta, dataLiquidacao);
@@ -89,6 +109,10 @@ public class FinanceiroService {
     }
 
     @Transactional
+    @Caching(evict = {
+            @CacheEvict(cacheNames = CacheNames.FINANCEIRO_VISAO_GERAL, allEntries = true),
+            @CacheEvict(cacheNames = CacheNames.FINANCEIRO_FLUXO_CAIXA, allEntries = true)
+    })
     public ContaReceberResponse criarContaReceber(ContaReceberRequest request) {
         Financeiro conta = new Financeiro();
         conta.setTipo(TipoContaFinanceira.RECEBER);
@@ -97,6 +121,10 @@ public class FinanceiroService {
     }
 
     @Transactional
+    @Caching(evict = {
+            @CacheEvict(cacheNames = CacheNames.FINANCEIRO_VISAO_GERAL, allEntries = true),
+            @CacheEvict(cacheNames = CacheNames.FINANCEIRO_FLUXO_CAIXA, allEntries = true)
+    })
     public ContaReceberResponse atualizarContaReceber(Long id, ContaReceberRequest request) {
         Financeiro conta = buscarConta(id, TipoContaFinanceira.RECEBER);
         validarNaoLiquidada(conta);
@@ -118,6 +146,10 @@ public class FinanceiroService {
     }
 
     @Transactional
+    @Caching(evict = {
+            @CacheEvict(cacheNames = CacheNames.FINANCEIRO_VISAO_GERAL, allEntries = true),
+            @CacheEvict(cacheNames = CacheNames.FINANCEIRO_FLUXO_CAIXA, allEntries = true)
+    })
     public void deletarContaReceber(Long id) {
         Financeiro conta = buscarConta(id, TipoContaFinanceira.RECEBER);
         validarNaoLiquidada(conta);
@@ -125,6 +157,10 @@ public class FinanceiroService {
     }
 
     @Transactional
+    @Caching(evict = {
+            @CacheEvict(cacheNames = CacheNames.FINANCEIRO_VISAO_GERAL, allEntries = true),
+            @CacheEvict(cacheNames = CacheNames.FINANCEIRO_FLUXO_CAIXA, allEntries = true)
+    })
     public ContaReceberResponse liquidarContaReceber(Long id, LocalDate dataLiquidacao) {
         Financeiro conta = buscarContaParaLiquidacao(id, TipoContaFinanceira.RECEBER);
         liquidar(conta, dataLiquidacao);
@@ -132,6 +168,7 @@ public class FinanceiroService {
     }
 
     @Transactional(readOnly = true)
+    @Cacheable(cacheNames = CacheNames.FINANCEIRO_VISAO_GERAL)
     public VisaoGeralFinanceiraResponse buscarVisaoGeral() {
         LocalDate hoje = LocalDate.now(clock);
         LocalDate inicioMes = hoje.withDayOfMonth(1);
@@ -144,6 +181,7 @@ public class FinanceiroService {
     }
 
     @Transactional(readOnly = true)
+    @Cacheable(cacheNames = CacheNames.FINANCEIRO_FLUXO_CAIXA)
     public FluxoCaixaResponse buscarFluxoCaixa(LocalDate inicio, LocalDate fim) {
         if (inicio == null || fim == null) {
             throw new BusinessException("As datas inicial e final são obrigatórias");

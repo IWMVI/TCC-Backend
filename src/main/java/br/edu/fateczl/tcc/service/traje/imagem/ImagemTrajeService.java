@@ -1,8 +1,12 @@
 package br.edu.fateczl.tcc.service.traje.imagem;
 
+import br.edu.fateczl.tcc.config.CacheNames;
 import br.edu.fateczl.tcc.domain.traje.Traje;
 import br.edu.fateczl.tcc.exception.ResourceNotFoundException;
 import br.edu.fateczl.tcc.repository.TrajeRepository;
+import org.springframework.cache.annotation.CacheEvict;
+import org.springframework.cache.annotation.Cacheable;
+import org.springframework.cache.annotation.Caching;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
 
@@ -22,12 +26,17 @@ public class ImagemTrajeService {
     }
 
     @Transactional(readOnly = true)
+    @Cacheable(cacheNames = CacheNames.TRAJE_IMAGEM, key = "#trajeId")
     public Optional<String> buscarImagem(Long trajeId) {
         return Optional.ofNullable(buscarOuFalhar(trajeId).getImagemUrl())
                 .filter(imagem -> !imagem.isBlank());
     }
 
     @Transactional
+    @Caching(evict = {
+            @CacheEvict(cacheNames = CacheNames.TRAJE_IMAGEM, key = "#trajeId"),
+            @CacheEvict(cacheNames = CacheNames.TRAJE, key = "#trajeId")
+    })
     public Optional<String> salvarImagem(Long trajeId, byte[] bytes, String mimeType) {
         Traje traje = buscarOuFalhar(trajeId);
         String imagemBase64 = imagemService.converterParaBase64(bytes, mimeType);
@@ -41,6 +50,10 @@ public class ImagemTrajeService {
     }
 
     @Transactional
+    @Caching(evict = {
+            @CacheEvict(cacheNames = CacheNames.TRAJE_IMAGEM, key = "#trajeId"),
+            @CacheEvict(cacheNames = CacheNames.TRAJE, key = "#trajeId")
+    })
     public void removerImagem(Long trajeId) {
         Traje traje = buscarOuFalhar(trajeId);
         traje.setImagemUrl(null);
