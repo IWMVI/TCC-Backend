@@ -7,7 +7,7 @@ import br.edu.fateczl.tcc.enums.comum.SexoEnum;
 import br.edu.fateczl.tcc.enums.traje.StatusTraje;
 import br.edu.fateczl.tcc.enums.traje.TamanhoTraje;
 import br.edu.fateczl.tcc.enums.traje.TipoTraje;
-import br.edu.fateczl.tcc.service.TrajeService;
+import br.edu.fateczl.tcc.service.traje.TrajeService;
 import io.swagger.v3.oas.annotations.Operation;
 import io.swagger.v3.oas.annotations.responses.ApiResponse;
 import io.swagger.v3.oas.annotations.tags.Tag;
@@ -84,12 +84,8 @@ public class TrajeController {
             @RequestParam(value = "tamanho", required = false) TamanhoTraje tamanhoTraje) {
 
         Pageable pageable = PageRequest.of(pagina, tamanhoPagina);
-        
-        if (busca != null && !busca.isEmpty()) {
-            return trajeService.buscar(status, genero, tipo, tamanhoTraje, busca, pageable);
-        }
-        
-        return trajeService.buscar(status, genero, tipo, tamanhoTraje, pageable);
+
+        return trajeService.buscar(status, genero, tipo, tamanhoTraje, busca, pageable);
     }
 
     // ===============================

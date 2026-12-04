@@ -19,6 +19,7 @@ import org.springframework.data.jpa.domain.Specification;
 
 import static org.junit.jupiter.api.Assertions.assertNotNull;
 import static org.junit.jupiter.api.Assertions.assertNull;
+import static org.junit.jupiter.api.Assertions.assertSame;
 import static org.mockito.Mockito.mock;
 import static org.mockito.Mockito.when;
 
@@ -34,6 +35,9 @@ class TrajeSpecificationTest {
 
     @Mock
     private Path<Object> path;
+
+    @Mock
+    private Path<String> textoPath;
 
     @Nested
     @DisplayName("comStatus")
@@ -136,6 +140,34 @@ class TrajeSpecificationTest {
             assertNotNull(spec);
             Predicate result = spec.toPredicate(root, null, cb);
             assertNotNull(result);
+        }
+    }
+
+    @Nested
+    @DisplayName("comBusca")
+    class ComBuscaTest {
+
+        @Test
+        void deveRetornarNullQuandoBuscaForNula() {
+            Predicate result = TrajeSpecification.comBusca(null).toPredicate(root, null, cb);
+
+            assertNull(result);
+        }
+
+        @Test
+        void deveCombinarNomeDescricaoECorComOr() {
+            Predicate campo = mock(Predicate.class);
+            Predicate resultado = mock(Predicate.class);
+            when(root.<String>get("nome")).thenReturn(textoPath);
+            when(root.<String>get("descricao")).thenReturn(textoPath);
+            when(root.<String>get("cor")).thenReturn(textoPath);
+            when(cb.lower(textoPath)).thenReturn(textoPath);
+            when(cb.like(textoPath, "%terno%")).thenReturn(campo);
+            when(cb.or(campo, campo, campo)).thenReturn(resultado);
+
+            Predicate result = TrajeSpecification.comBusca("TERNO").toPredicate(root, null, cb);
+
+            assertSame(resultado, result);
         }
     }
 }

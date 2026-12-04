@@ -9,7 +9,7 @@ import br.edu.fateczl.tcc.dto.devolucao.DevolucaoResponse;
 import br.edu.fateczl.tcc.enums.aluguel.StatusAluguel;
 import br.edu.fateczl.tcc.enums.aluguel.TipoOcasiao;
 import br.edu.fateczl.tcc.service.aluguel.AluguelService;
-import br.edu.fateczl.tcc.service.ContratoPdfService;
+import br.edu.fateczl.tcc.service.aluguel.ContratoPdfService;
 import io.swagger.v3.oas.annotations.Operation;
 import io.swagger.v3.oas.annotations.responses.ApiResponse;
 import io.swagger.v3.oas.annotations.tags.Tag;

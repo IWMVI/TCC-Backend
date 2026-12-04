@@ -1,4 +1,4 @@
-package br.edu.fateczl.tcc.service;
+package br.edu.fateczl.tcc.service.aluguel;
 
 import br.edu.fateczl.tcc.domain.aluguel.Aluguel;
 import br.edu.fateczl.tcc.domain.cliente.Cliente;

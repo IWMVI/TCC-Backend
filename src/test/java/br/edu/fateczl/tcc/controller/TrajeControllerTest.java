@@ -7,7 +7,7 @@ import br.edu.fateczl.tcc.enums.traje.StatusTraje;
 import br.edu.fateczl.tcc.enums.traje.TamanhoTraje;
 import br.edu.fateczl.tcc.enums.traje.TipoTraje;
 import br.edu.fateczl.tcc.exception.ResourceNotFoundException;
-import br.edu.fateczl.tcc.service.TrajeService;
+import br.edu.fateczl.tcc.service.traje.TrajeService;
 import br.edu.fateczl.tcc.util.TrajeDataBuilder;
 import com.fasterxml.jackson.databind.ObjectMapper;
 import org.junit.jupiter.api.BeforeEach;

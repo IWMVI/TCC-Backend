@@ -1,4 +1,4 @@
-package br.edu.fateczl.tcc.service;
+package br.edu.fateczl.tcc.service.traje.imagem;
 
 import org.springframework.stereotype.Service;
 
@@ -26,6 +26,11 @@ public class ImagemService {
 
         byte[] decodedBytes = decodificarBase64(imagemBase64);
         return decodedBytes != null && decodedBytes.length <= MAX_IMAGE_SIZE;
+    }
+
+    public String converterParaBase64(byte[] bytes, String mimeType) {
+        String tipoMime = mimeType != null ? mimeType : "image/png";
+        return "data:" + tipoMime + ";base64," + Base64.getEncoder().encodeToString(bytes);
     }
 
     public String removerPrefixoDataUrl(String imagemBase64) {

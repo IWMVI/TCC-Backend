@@ -1,59 +1,46 @@
 package br.edu.fateczl.tcc.controller;
 
-import br.edu.fateczl.tcc.domain.traje.Traje;
-import br.edu.fateczl.tcc.exception.ResourceNotFoundException;
-import br.edu.fateczl.tcc.repository.TrajeRepository;
-import br.edu.fateczl.tcc.service.ImagemService;
+import br.edu.fateczl.tcc.service.traje.imagem.ImagemTrajeService;
 import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.*;
 import org.springframework.web.multipart.MultipartFile;
 
 import java.io.IOException;
-import java.util.Base64;
 import java.util.Map;
+import java.util.Optional;
 
 @RestController
 @RequestMapping("/trajes/imagem")
 public class ImagemController {
 
-    private final TrajeRepository trajeRepository;
-    private final ImagemService imagemService;
+    private final ImagemTrajeService imagemTrajeService;
 
-    public ImagemController(TrajeRepository trajeRepository, ImagemService imagemService) {
-        this.trajeRepository = trajeRepository;
-        this.imagemService = imagemService;
+    public ImagemController(ImagemTrajeService imagemTrajeService) {
+        this.imagemTrajeService = imagemTrajeService;
     }
 
     @GetMapping
     public ResponseEntity<Map<String, String>> buscarImagem(@RequestParam("trajeId") Long trajeId) {
-        Traje traje = trajeRepository.findById(trajeId)
-                .orElseThrow(() -> new ResourceNotFoundException("Traje", trajeId));
-        
-        if (traje.getImagemUrl() == null || traje.getImagemUrl().isBlank()) {
+        Optional<String> imagemUrl = imagemTrajeService.buscarImagem(trajeId);
+        if (imagemUrl.isEmpty()) {
             return ResponseEntity.notFound().build();
         }
-        
-        return ResponseEntity.ok(Map.of("imagemUrl", traje.getImagemUrl()));
+
+        return ResponseEntity.ok(Map.of("imagemUrl", imagemUrl.orElseThrow()));
     }
 
     @PostMapping
     public ResponseEntity<Map<String, String>> adicionarImagem(
             @RequestParam("trajeId") Long trajeId,
             @RequestParam("imagem") MultipartFile file) throws IOException {
-        
-        Traje traje = trajeRepository.findById(trajeId)
-                .orElseThrow(() -> new ResourceNotFoundException("Traje", trajeId));
-        
-        String imagemBase64 = converterParaBase64(file);
-        
-        if (!imagemService.validarImagem(imagemBase64)) {
+
+        Optional<String> imagemUrl = imagemTrajeService.salvarImagem(
+                trajeId, file.getBytes(), file.getContentType());
+        if (imagemUrl.isEmpty()) {
             return ResponseEntity.badRequest().body(Map.of("erro", "Imagem inválida ou muito grande (máximo 5MB)"));
         }
-        
-        traje.setImagemUrl(imagemBase64);
-        trajeRepository.save(traje);
-        
-        return ResponseEntity.ok(Map.of("imagemUrl", traje.getImagemUrl()));
+
+        return ResponseEntity.ok(Map.of("imagemUrl", imagemUrl.orElseThrow()));
     }
 
     @PutMapping
@@ -66,22 +53,7 @@ public class ImagemController {
 
     @DeleteMapping
     public ResponseEntity<Void> removerImagem(@RequestParam("trajeId") Long trajeId) {
-        Traje traje = trajeRepository.findById(trajeId)
-                .orElseThrow(() -> new ResourceNotFoundException("Traje", trajeId));
-        
-        traje.setImagemUrl(null);
-        trajeRepository.save(traje);
-        
+        imagemTrajeService.removerImagem(trajeId);
         return ResponseEntity.noContent().build();
-    }
-
-    private String converterParaBase64(MultipartFile file) throws IOException {
-        byte[] bytes = file.getBytes();
-        String base64 = Base64.getEncoder().encodeToString(bytes);
-        String mimeType = file.getContentType();
-        if (mimeType == null) {
-            mimeType = "image/png";
-        }
-        return "data:" + mimeType + ";base64," + base64;
     }
 }

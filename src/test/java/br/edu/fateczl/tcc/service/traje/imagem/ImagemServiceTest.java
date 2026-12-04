@@ -1,4 +1,4 @@
-package br.edu.fateczl.tcc.service;
+package br.edu.fateczl.tcc.service.traje.imagem;
 
 import org.junit.jupiter.api.DisplayName;
 import org.junit.jupiter.api.Nested;

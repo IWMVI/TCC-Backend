@@ -3,7 +3,7 @@ package br.edu.fateczl.tcc.controller;
 import br.edu.fateczl.tcc.dto.devolucao.DevolucaoResponse;
 import br.edu.fateczl.tcc.dto.devolucao.DevolucaoUpdateRequest;
 import br.edu.fateczl.tcc.exception.ResourceNotFoundException;
-import br.edu.fateczl.tcc.service.DevolucaoService;
+import br.edu.fateczl.tcc.service.devolucao.DevolucaoService;
 import br.edu.fateczl.tcc.util.DevolucaoDataBuilder;
 import com.fasterxml.jackson.databind.ObjectMapper;
 import com.fasterxml.jackson.datatype.jsr310.JavaTimeModule;

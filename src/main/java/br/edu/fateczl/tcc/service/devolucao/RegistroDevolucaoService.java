@@ -11,7 +11,6 @@ import br.edu.fateczl.tcc.exception.BusinessException;
 import br.edu.fateczl.tcc.exception.ResourceNotFoundException;
 import br.edu.fateczl.tcc.repository.AluguelRepository;
 import br.edu.fateczl.tcc.repository.TrajeRepository;
-import br.edu.fateczl.tcc.service.DevolucaoService;
 import org.springframework.stereotype.Service;
 
 import java.math.BigDecimal;

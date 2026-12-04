@@ -37,7 +37,7 @@ import br.edu.fateczl.tcc.dto.masculina.MedidaMasculinaResponse;
 import br.edu.fateczl.tcc.dto.masculina.MedidaMasculinaUpdateRequest;
 import br.edu.fateczl.tcc.enums.comum.SexoEnum;
 import br.edu.fateczl.tcc.exception.ResourceNotFoundException;
-import br.edu.fateczl.tcc.service.MedidaService;
+import br.edu.fateczl.tcc.service.medida.MedidaService;
 import br.edu.fateczl.tcc.util.MedidaFemininaDataBuilder;
 import br.edu.fateczl.tcc.util.MedidaMasculinaDataBuilder;
 

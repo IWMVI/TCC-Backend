@@ -35,7 +35,7 @@ import com.fasterxml.jackson.databind.ObjectMapper;
 import br.edu.fateczl.tcc.dto.cliente.ClienteRequest;
 import br.edu.fateczl.tcc.dto.cliente.ClienteResponse;
 import br.edu.fateczl.tcc.exception.BusinessException;
-import br.edu.fateczl.tcc.service.ClienteService;
+import br.edu.fateczl.tcc.service.cliente.ClienteService;
 import br.edu.fateczl.tcc.util.ClienteDataBuilder;
 
 @WebMvcTest(ClienteController.class)

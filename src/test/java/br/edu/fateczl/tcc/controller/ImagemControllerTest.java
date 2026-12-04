@@ -1,17 +1,7 @@
 package br.edu.fateczl.tcc.controller;
 
-import br.edu.fateczl.tcc.domain.traje.Traje;
-import br.edu.fateczl.tcc.enums.comum.SexoEnum;
-import br.edu.fateczl.tcc.enums.traje.CondicaoTraje;
-import br.edu.fateczl.tcc.enums.traje.CorTraje;
-import br.edu.fateczl.tcc.enums.traje.EstampaTraje;
-import br.edu.fateczl.tcc.enums.traje.StatusTraje;
-import br.edu.fateczl.tcc.enums.traje.TamanhoTraje;
-import br.edu.fateczl.tcc.enums.traje.TecidoTraje;
-import br.edu.fateczl.tcc.enums.traje.TexturaTraje;
-import br.edu.fateczl.tcc.enums.traje.TipoTraje;
-import br.edu.fateczl.tcc.repository.TrajeRepository;
-import br.edu.fateczl.tcc.service.ImagemService;
+import br.edu.fateczl.tcc.exception.ResourceNotFoundException;
+import br.edu.fateczl.tcc.service.traje.imagem.ImagemTrajeService;
 import org.junit.jupiter.api.DisplayName;
 import org.junit.jupiter.api.Nested;
 import org.junit.jupiter.api.Test;
@@ -22,11 +12,11 @@ import org.springframework.mock.web.MockMultipartFile;
 import org.springframework.security.test.context.support.WithMockUser;
 import org.springframework.test.web.servlet.MockMvc;
 
-import java.math.BigDecimal;
 import java.nio.charset.StandardCharsets;
 import java.util.Optional;
 
 import static org.mockito.ArgumentMatchers.any;
+import static org.mockito.ArgumentMatchers.eq;
 import static org.mockito.Mockito.when;
 import static org.springframework.security.test.web.servlet.request.SecurityMockMvcRequestPostProcessors.csrf;
 import static org.springframework.test.web.servlet.request.MockMvcRequestBuilders.*;
@@ -40,28 +30,7 @@ class ImagemControllerTest {
     private MockMvc mockMvc;
 
     @MockBean
-    private TrajeRepository trajeRepository;
-
-    @MockBean
-    private ImagemService imagemService;
-
-    private Traje criarTrajeValido() {
-        return Traje.builder()
-                .id(1L)
-                .nome("Terno Classic")
-                .descricao("Terno social azul marinho")
-                .tamanho(TamanhoTraje.M)
-                .cor(CorTraje.AZUL)
-                .tipo(TipoTraje.TERNO)
-                .genero(SexoEnum.MASCULINO)
-                .valorItem(new BigDecimal("250.00"))
-                .status(StatusTraje.DISPONIVEL)
-                .tecido(TecidoTraje.LA)
-                .estampa(EstampaTraje.LISA)
-                .textura(TexturaTraje.LISO)
-                .condicao(CondicaoTraje.NOVO)
-                .build();
-    }
+    private ImagemTrajeService imagemTrajeService;
 
     @Nested
     @DisplayName("Buscar imagem - GET /trajes/imagem")
@@ -71,10 +40,8 @@ class ImagemControllerTest {
         @WithMockUser
         @DisplayName("Deve retornar 200 com imagem quando traje existir")
         void deve_retornar_200_com_imagem_quando_traje_existir() throws Exception {
-            Traje traje = criarTrajeValido();
-            traje.setImagemUrl("data:image/png;base64,ABC123");
-
-            when(trajeRepository.findById(1L)).thenReturn(Optional.of(traje));
+            when(imagemTrajeService.buscarImagem(1L))
+                    .thenReturn(Optional.of("data:image/png;base64,ABC123"));
 
             mockMvc.perform(get("/trajes/imagem")
                             .param("trajeId", "1"))
@@ -86,7 +53,8 @@ class ImagemControllerTest {
         @WithMockUser
         @DisplayName("Deve retornar 404 quando traje nao existir")
         void deve_retornar_404_quando_traje_nao_existir() throws Exception {
-            when(trajeRepository.findById(999L)).thenReturn(Optional.empty());
+            when(imagemTrajeService.buscarImagem(999L))
+                    .thenThrow(new ResourceNotFoundException("Traje", 999L));
 
             mockMvc.perform(get("/trajes/imagem")
                             .param("trajeId", "999"))
@@ -97,10 +65,7 @@ class ImagemControllerTest {
         @WithMockUser
         @DisplayName("Deve retornar 404 quando traje nao tem imagem")
         void deve_retornar_404_quando_traje_nao_tem_imagem() throws Exception {
-            Traje traje = criarTrajeValido();
-            traje.setImagemUrl(null);
-
-            when(trajeRepository.findById(1L)).thenReturn(Optional.of(traje));
+            when(imagemTrajeService.buscarImagem(1L)).thenReturn(Optional.empty());
 
             mockMvc.perform(get("/trajes/imagem")
                             .param("trajeId", "1"))
@@ -119,8 +84,8 @@ class ImagemControllerTest {
             MockMultipartFile file = new MockMultipartFile(
                     "imagem", "test.png", "image/png", "test".getBytes(StandardCharsets.UTF_8));
 
-            when(trajeRepository.findById(1L)).thenReturn(Optional.of(criarTrajeValido()));
-            when(imagemService.validarImagem(any())).thenReturn(false);
+            when(imagemTrajeService.salvarImagem(eq(1L), any(byte[].class), eq("image/png")))
+                    .thenReturn(Optional.empty());
 
             mockMvc.perform(multipart("/trajes/imagem")
                             .file(file)
@@ -137,15 +102,33 @@ class ImagemControllerTest {
             MockMultipartFile file = new MockMultipartFile(
                     "imagem", "test.png", "image/png", "test".getBytes(StandardCharsets.UTF_8));
 
-            Traje traje = criarTrajeValido();
-
-            when(trajeRepository.findById(1L)).thenReturn(Optional.of(traje));
-            when(imagemService.validarImagem(any())).thenReturn(true);
-            when(trajeRepository.save(any())).thenReturn(traje);
+            when(imagemTrajeService.salvarImagem(eq(1L), any(byte[].class), eq("image/png")))
+                    .thenReturn(Optional.of("data:image/png;base64,dGVzdA=="));
 
             mockMvc.perform(multipart("/trajes/imagem")
                             .file(file)
                             .param("trajeId", "1")
+                            .with(csrf()))
+                    .andExpect(status().isOk())
+                    .andExpect(jsonPath("$.imagemUrl").exists());
+        }
+
+        @Test
+        @WithMockUser
+        @DisplayName("Deve retornar 200 ao atualizar imagem")
+        void deve_retornar_200_ao_atualizar_imagem() throws Exception {
+            MockMultipartFile file = new MockMultipartFile(
+                    "imagem", "test.png", "image/png", "test".getBytes(StandardCharsets.UTF_8));
+            when(imagemTrajeService.salvarImagem(eq(1L), any(byte[].class), eq("image/png")))
+                    .thenReturn(Optional.of("data:image/png;base64,dGVzdA=="));
+
+            mockMvc.perform(multipart("/trajes/imagem")
+                            .file(file)
+                            .param("trajeId", "1")
+                            .with(request -> {
+                                request.setMethod("PUT");
+                                return request;
+                            })
                             .with(csrf()))
                     .andExpect(status().isOk())
                     .andExpect(jsonPath("$.imagemUrl").exists());
@@ -160,11 +143,6 @@ class ImagemControllerTest {
         @WithMockUser
         @DisplayName("Deve retornar 204 ao remover imagem")
         void deve_retornar_204_ao_remover_imagem() throws Exception {
-            Traje traje = criarTrajeValido();
-
-            when(trajeRepository.findById(1L)).thenReturn(Optional.of(traje));
-            when(trajeRepository.save(any())).thenReturn(traje);
-
             mockMvc.perform(delete("/trajes/imagem")
                             .param("trajeId", "1")
                             .with(csrf()))
@@ -175,7 +153,8 @@ class ImagemControllerTest {
         @WithMockUser
         @DisplayName("Deve retornar 404 quando traje nao existir")
         void deve_retornar_404_quando_traje_nao_existir() throws Exception {
-            when(trajeRepository.findById(999L)).thenReturn(Optional.empty());
+            org.mockito.Mockito.doThrow(new ResourceNotFoundException("Traje", 999L))
+                    .when(imagemTrajeService).removerImagem(999L);
 
             mockMvc.perform(delete("/trajes/imagem")
                             .param("trajeId", "999")

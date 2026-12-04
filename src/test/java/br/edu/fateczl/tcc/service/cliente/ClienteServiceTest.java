@@ -1,4 +1,4 @@
-package br.edu.fateczl.tcc.service;
+package br.edu.fateczl.tcc.service.cliente;
 
 import br.edu.fateczl.tcc.domain.cliente.Cliente;
 import br.edu.fateczl.tcc.dto.cliente.ClienteRequest;

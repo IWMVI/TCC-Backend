@@ -16,7 +16,7 @@ import br.edu.fateczl.tcc.enums.traje.TipoTraje;
 import br.edu.fateczl.tcc.exception.BusinessException;
 import br.edu.fateczl.tcc.exception.ResourceNotFoundException;
 import br.edu.fateczl.tcc.service.aluguel.AluguelService;
-import br.edu.fateczl.tcc.service.ContratoPdfService;
+import br.edu.fateczl.tcc.service.aluguel.ContratoPdfService;
 import br.edu.fateczl.tcc.util.AlugueisDataBuilder;
 import com.fasterxml.jackson.databind.ObjectMapper;
 import com.fasterxml.jackson.datatype.jsr310.JavaTimeModule;

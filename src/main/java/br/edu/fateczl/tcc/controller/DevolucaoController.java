@@ -13,7 +13,7 @@ import org.springframework.web.bind.annotation.RestController;
 
 import br.edu.fateczl.tcc.dto.devolucao.DevolucaoResponse;
 import br.edu.fateczl.tcc.dto.devolucao.DevolucaoUpdateRequest;
-import br.edu.fateczl.tcc.service.DevolucaoService;
+import br.edu.fateczl.tcc.service.devolucao.DevolucaoService;
 import io.swagger.v3.oas.annotations.Operation;
 import io.swagger.v3.oas.annotations.responses.ApiResponse;
 import io.swagger.v3.oas.annotations.tags.Tag;
