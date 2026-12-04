@@ -17,6 +17,13 @@ public class GlobalExceptionHandler {
 
     private static final String MESSAGE_KEY = "message";
 
+    @ExceptionHandler(AuthException.class)
+    public ResponseEntity<Map<String, String>> handleAuth(AuthException ex) {
+        return ResponseEntity
+                .status(ex.getStatus())
+                .body(Map.of(MESSAGE_KEY, ex.getMessage()));
+    }
+
     @ExceptionHandler(MethodArgumentNotValidException.class)
     public ResponseEntity<Map<String, String>> handleValidacao(MethodArgumentNotValidException ex) {
         String message = ex.getBindingResult()

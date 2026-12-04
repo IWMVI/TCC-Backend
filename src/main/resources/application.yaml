@@ -33,6 +33,18 @@ spring:
     deserialization:
       fail-on-unknown-properties: false
 
+  mail:
+    host: ${SMTP_HOST:localhost}
+    port: ${SMTP_PORT:25}
+    username: ${SMTP_USERNAME:}
+    password: ${SMTP_PASSWORD:}
+    properties:
+      mail:
+        smtp:
+          auth: ${SMTP_AUTH:false}
+          starttls:
+            enable: ${SMTP_STARTTLS_ENABLE:false}
+
   threads:
     virtual:
       enabled: true
@@ -40,6 +52,9 @@ spring:
 app:
   seeder:
     enabled: ${SEEDER_ENABLED:false}
+  auth:
+    password-reset-url: ${PASSWORD_RESET_URL:http://localhost:5173/recuperar-senha}
+    email-from: ${SMTP_FROM:no-reply@localhost}
 
 server:
   port: 8080

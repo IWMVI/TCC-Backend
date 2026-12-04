@@ -39,6 +39,14 @@ public class TccApplication {
             setarSePresente("DB_PASSWORD", dotenv.get("DB_PASSWORD", ""));
 
             setarSePresente("SEEDER_ENABLED", dotenv.get("SEEDER_ENABLED", "false"));
+            setarSePresente("PASSWORD_RESET_URL", dotenv.get("PASSWORD_RESET_URL", "http://localhost:5173/recuperar-senha"));
+            setarSePresente("SMTP_HOST", dotenv.get("SMTP_HOST", "localhost"));
+            setarSePresente("SMTP_PORT", dotenv.get("SMTP_PORT", "25"));
+            setarSePresente("SMTP_USERNAME", dotenv.get("SMTP_USERNAME", ""));
+            setarSePresente("SMTP_PASSWORD", dotenv.get("SMTP_PASSWORD", ""));
+            setarSePresente("SMTP_AUTH", dotenv.get("SMTP_AUTH", "false"));
+            setarSePresente("SMTP_STARTTLS_ENABLE", dotenv.get("SMTP_STARTTLS_ENABLE", "false"));
+            setarSePresente("SMTP_FROM", dotenv.get("SMTP_FROM", "no-reply@localhost"));
             
             log.info("✅ Variáveis de ambiente carregadas do .env");
         } catch (Exception e) {
@@ -47,7 +55,7 @@ public class TccApplication {
     }
 
     private static void setarSePresente(String chave, String valor) {
-        if (System.getProperty(chave) == null) {
+        if (System.getProperty(chave) == null && System.getenv(chave) == null) {
             System.setProperty(chave, valor);
         }
     }

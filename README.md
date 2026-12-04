@@ -158,6 +158,19 @@ src/main/java/br/edu/fateczl/tcc/
 
 A descrição interativa completa está no Swagger UI (seção 6). Resumo dos recursos:
 
+### Autenticação (`/auth`)
+
+| Método | Endpoint                  | Descrição                                                   |
+|--------|---------------------------|-------------------------------------------------------------|
+| `POST` | `/auth/register`          | Cadastrar conta da equipe (`email`, `name`, `password`)     |
+| `POST` | `/auth/login`             | Iniciar sessão e receber token Bearer                       |
+| `GET`  | `/auth/me`                | Consultar a conta da sessão atual                           |
+| `POST` | `/auth/logout`            | Revogar a sessão atual                                      |
+| `POST` | `/auth/forgot-password`   | Solicitar link de redefinição por e-mail                    |
+| `POST` | `/auth/reset-password`    | Definir nova senha com o token recebido                    |
+
+Senhas devem ter ao menos 8 caracteres. Envie o token de login em `Authorization: Bearer <token>`; sessões expiram em 8 horas. Os tokens de recuperação expiram em 30 minutos, só podem ser usados uma vez e invalidam sessões ativas após a redefinição. O endpoint de solicitação sempre retorna a mesma mensagem, exista ou não uma conta com o e-mail informado.
+
 ### Clientes (`/clientes`)
 
 | Método | Endpoint          | Descrição                              |
@@ -295,9 +308,21 @@ Os indicadores e o fluxo consideram somente lançamentos liquidados e agrupam pe
 | Métodos Permitidos  | GET, POST, PUT, DELETE, OPTIONS            |
 | Headers Permitidos  | Todos (`*`)                                |
 | Credentials         | Permitidos                                 |
-| Autorização         | Livre para todas as requisições            |
+| Autorização         | Bearer exigido apenas em `/auth/me` e `/auth/logout`; demais rotas seguem públicas |
 
-> **Postura atual:** ambiente de desenvolvimento sem autenticação. O endurecimento (JWT/OAuth2 + perfis CORS por ambiente + proteção do Actuator) está catalogado em `possiveis-melhorias.md` §3.
+> **Atenção:** cadastro/login não protegem os endpoints de negócio existentes; eles permanecem públicos até que uma política de autorização seja definida.
+
+SMTP e a página de redefinição devem ser configurados por `SMTP_HOST`, `SMTP_PORT`, `SMTP_USERNAME`, `SMTP_PASSWORD`, `SMTP_AUTH`, `SMTP_STARTTLS_ENABLE`, `SMTP_FROM` e `PASSWORD_RESET_URL`. Consulte `.env.example`.
+
+Para testar localmente, copie as configurações de autenticação de `.env.example` para `.env` e inicie a caixa de e-mails:
+
+```bash
+docker compose up -d mailpit
+```
+
+Reinicie o backend após alterar o `.env`. Com o backend e o frontend em execução, solicite a recuperação em `http://localhost:5173/recuperar-senha` e abra `http://localhost:8025` para visualizar o e-mail. O Mailpit apenas captura mensagens: ele não envia e-mails reais. A URL configurada é adequada apenas para acesso no próprio computador; em produção, use a URL HTTPS pública do frontend e um provedor SMTP real.
+
+O frontend atualmente envia `senha` na redefinição, mas a API espera `password`. É necessário alinhar os contratos antes de concluir a redefinição pela interface.
 
 ### Para Alterar Autorização
 

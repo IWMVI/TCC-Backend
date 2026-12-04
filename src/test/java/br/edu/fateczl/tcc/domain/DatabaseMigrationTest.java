@@ -22,7 +22,8 @@ class DatabaseMigrationTest {
 
     private static final String[] DOMAIN_TABLES = {
             "cliente", "medida", "medida_feminina", "medida_masculina", "traje",
-            "aluguel", "item_aluguel", "devolucao", "conta_financeira"
+            "aluguel", "item_aluguel", "devolucao", "conta_financeira",
+            "auth_account", "auth_session", "password_reset_token"
     };
 
     @Autowired
@@ -32,11 +33,12 @@ class DatabaseMigrationTest {
     private Flyway flyway;
 
     @Test
-    void migrationInicialEstaAplicadaUmaUnicaVez() {
+    void migrationsDeDominioEAutenticacaoEstaoAplicadas() {
         MigrationInfo[] appliedMigrations = flyway.info().applied();
 
-        assertEquals(1, appliedMigrations.length);
+        assertEquals(2, appliedMigrations.length);
         assertEquals("1", appliedMigrations[0].getVersion().getVersion());
+        assertEquals("2", appliedMigrations[1].getVersion().getVersion());
     }
 
     @Test
@@ -47,7 +49,7 @@ class DatabaseMigrationTest {
 
         restartedFlyway.migrate();
 
-        assertEquals(1, restartedFlyway.info().applied().length);
+        assertEquals(2, restartedFlyway.info().applied().length);
     }
 
     @Test
@@ -68,6 +70,8 @@ class DatabaseMigrationTest {
             assertForeignKey(metadata, "devolucao", "aluguel");
             assertForeignKey(metadata, "conta_financeira", "cliente");
             assertForeignKey(metadata, "conta_financeira", "aluguel");
+            assertForeignKey(metadata, "auth_session", "auth_account");
+            assertForeignKey(metadata, "password_reset_token", "auth_account");
         }
     }
 
