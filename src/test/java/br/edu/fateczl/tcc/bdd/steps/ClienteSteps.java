@@ -2,7 +2,7 @@ package br.edu.fateczl.tcc.bdd.steps;
 
 import br.edu.fateczl.tcc.dto.endereco.EnderecoRequest;
 import br.edu.fateczl.tcc.dto.cliente.ClienteRequest;
-import br.edu.fateczl.tcc.enums.SiglaEstados;
+import br.edu.fateczl.tcc.enums.endereco.SiglaEstados;
 import br.edu.fateczl.tcc.repository.ClienteRepository;
 import com.fasterxml.jackson.databind.JsonNode;
 import com.fasterxml.jackson.databind.ObjectMapper;

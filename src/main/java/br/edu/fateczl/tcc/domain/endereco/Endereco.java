@@ -1,6 +1,6 @@
 package br.edu.fateczl.tcc.domain.endereco;
 
-import br.edu.fateczl.tcc.enums.SiglaEstados;
+import br.edu.fateczl.tcc.enums.endereco.SiglaEstados;
 import lombok.*;
 import lombok.experimental.SuperBuilder;
 

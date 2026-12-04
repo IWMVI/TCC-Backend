@@ -6,7 +6,7 @@ import br.edu.fateczl.tcc.dto.devolucao.DevolucaoRequest;
 import br.edu.fateczl.tcc.dto.devolucao.DevolucaoResponse;
 import br.edu.fateczl.tcc.dto.devolucao.DevolucaoUpdateRequest;
 import br.edu.fateczl.tcc.dto.devolucao.ItemDevolucaoRequest;
-import br.edu.fateczl.tcc.enums.CondicaoTraje;
+import br.edu.fateczl.tcc.enums.traje.CondicaoTraje;
 
 import java.math.BigDecimal;
 import java.time.LocalDate;

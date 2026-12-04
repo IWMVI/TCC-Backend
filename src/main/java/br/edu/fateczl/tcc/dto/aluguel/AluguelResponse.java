@@ -1,7 +1,7 @@
 package br.edu.fateczl.tcc.dto.aluguel;
 
-import br.edu.fateczl.tcc.enums.StatusAluguel;
-import br.edu.fateczl.tcc.enums.TipoOcasiao;
+import br.edu.fateczl.tcc.enums.aluguel.StatusAluguel;
+import br.edu.fateczl.tcc.enums.aluguel.TipoOcasiao;
 
 import java.math.BigDecimal;
 import java.time.LocalDate;

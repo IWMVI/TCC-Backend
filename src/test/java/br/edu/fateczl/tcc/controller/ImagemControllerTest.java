@@ -1,7 +1,15 @@
 package br.edu.fateczl.tcc.controller;
 
 import br.edu.fateczl.tcc.domain.traje.Traje;
-import br.edu.fateczl.tcc.enums.*;
+import br.edu.fateczl.tcc.enums.comum.SexoEnum;
+import br.edu.fateczl.tcc.enums.traje.CondicaoTraje;
+import br.edu.fateczl.tcc.enums.traje.CorTraje;
+import br.edu.fateczl.tcc.enums.traje.EstampaTraje;
+import br.edu.fateczl.tcc.enums.traje.StatusTraje;
+import br.edu.fateczl.tcc.enums.traje.TamanhoTraje;
+import br.edu.fateczl.tcc.enums.traje.TecidoTraje;
+import br.edu.fateczl.tcc.enums.traje.TexturaTraje;
+import br.edu.fateczl.tcc.enums.traje.TipoTraje;
 import br.edu.fateczl.tcc.repository.TrajeRepository;
 import br.edu.fateczl.tcc.service.ImagemService;
 import org.junit.jupiter.api.DisplayName;

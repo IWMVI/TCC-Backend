@@ -2,8 +2,8 @@ package br.edu.fateczl.tcc.domain;
 
 import br.edu.fateczl.tcc.domain.aluguel.Aluguel;
 import br.edu.fateczl.tcc.domain.cliente.Cliente;
-import br.edu.fateczl.tcc.enums.StatusAluguel;
-import br.edu.fateczl.tcc.enums.TipoOcasiao;
+import br.edu.fateczl.tcc.enums.aluguel.StatusAluguel;
+import br.edu.fateczl.tcc.enums.aluguel.TipoOcasiao;
 import org.junit.jupiter.api.DisplayName;
 import org.junit.jupiter.api.Nested;
 import org.junit.jupiter.api.Test;

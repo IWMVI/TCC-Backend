@@ -5,7 +5,7 @@ Fluxo feliz de `POST /alugueis`, do Frontend React até a persistência em MySQL
 | Etapa | Responsável |
 |-------|-------------|
 | Validação HTTP | `br.edu.fateczl.tcc.controller.AluguelController` |
-| Regras de negócio | `br.edu.fateczl.tcc.service.AluguelService` |
+| Regras de negócio | `br.edu.fateczl.tcc.service.aluguel.AluguelService` |
 | Conflito de período | `br.edu.fateczl.tcc.repository.ItemAluguelRepository.trajeIndisponivelNoPeriodo` |
 | Status inicial | `StatusAluguel.ATIVO` |
 
@@ -14,7 +14,7 @@ sequenceDiagram
     autonumber
     actor React as Frontend React
     participant Ctrl as br.edu.fateczl.tcc.controller.AluguelController
-    participant Svc as br.edu.fateczl.tcc.service.AluguelService
+    participant Svc as br.edu.fateczl.tcc.service.aluguel.AluguelService
     participant CliRepo as br.edu.fateczl.tcc.repository.ClienteRepository
     participant TrjRepo as br.edu.fateczl.tcc.repository.TrajeRepository
     participant ItemRepo as br.edu.fateczl.tcc.repository.ItemAluguelRepository

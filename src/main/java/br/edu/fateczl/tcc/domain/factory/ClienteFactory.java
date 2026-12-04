@@ -2,7 +2,7 @@ package br.edu.fateczl.tcc.domain.factory;
 
 import br.edu.fateczl.tcc.domain.cliente.Cliente;
 import br.edu.fateczl.tcc.domain.endereco.Endereco;
-import br.edu.fateczl.tcc.enums.SexoEnum;
+import br.edu.fateczl.tcc.enums.comum.SexoEnum;
 
 import java.time.LocalDate;
 

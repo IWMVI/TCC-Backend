@@ -5,7 +5,7 @@ import br.edu.fateczl.tcc.domain.medida.MedidaMasculina;
 import br.edu.fateczl.tcc.dto.masculina.MedidaMasculinaRequest;
 import br.edu.fateczl.tcc.dto.masculina.MedidaMasculinaResponse;
 import br.edu.fateczl.tcc.dto.masculina.MedidaMasculinaUpdateRequest;
-import br.edu.fateczl.tcc.enums.SexoEnum;
+import br.edu.fateczl.tcc.enums.comum.SexoEnum;
 
 import java.time.LocalDate;
 

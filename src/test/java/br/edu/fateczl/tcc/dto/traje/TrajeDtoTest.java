@@ -1,6 +1,14 @@
 package br.edu.fateczl.tcc.dto.traje;
 
-import br.edu.fateczl.tcc.enums.*;
+import br.edu.fateczl.tcc.enums.comum.SexoEnum;
+import br.edu.fateczl.tcc.enums.traje.CondicaoTraje;
+import br.edu.fateczl.tcc.enums.traje.CorTraje;
+import br.edu.fateczl.tcc.enums.traje.EstampaTraje;
+import br.edu.fateczl.tcc.enums.traje.StatusTraje;
+import br.edu.fateczl.tcc.enums.traje.TamanhoTraje;
+import br.edu.fateczl.tcc.enums.traje.TecidoTraje;
+import br.edu.fateczl.tcc.enums.traje.TexturaTraje;
+import br.edu.fateczl.tcc.enums.traje.TipoTraje;
 import jakarta.validation.ConstraintViolation;
 import jakarta.validation.Validation;
 import jakarta.validation.Validator;

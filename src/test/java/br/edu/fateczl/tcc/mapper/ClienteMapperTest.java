@@ -16,8 +16,8 @@ import br.edu.fateczl.tcc.domain.factory.ClienteFactory;
 import br.edu.fateczl.tcc.dto.cliente.ClienteRequest;
 import br.edu.fateczl.tcc.dto.cliente.ClienteResponse;
 import br.edu.fateczl.tcc.dto.endereco.EnderecoRequest;
-import br.edu.fateczl.tcc.enums.SexoEnum;
-import br.edu.fateczl.tcc.enums.SiglaEstados;
+import br.edu.fateczl.tcc.enums.comum.SexoEnum;
+import br.edu.fateczl.tcc.enums.endereco.SiglaEstados;
 
 @DisplayName("Testes do ClienteMapper")
 class ClienteMapperTest {

@@ -6,7 +6,7 @@ import br.edu.fateczl.tcc.dto.feminina.MedidaFemininaUpdateRequest;
 import br.edu.fateczl.tcc.dto.masculina.MedidaMasculinaRequest;
 import br.edu.fateczl.tcc.dto.masculina.MedidaMasculinaResponse;
 import br.edu.fateczl.tcc.dto.masculina.MedidaMasculinaUpdateRequest;
-import br.edu.fateczl.tcc.enums.SexoEnum;
+import br.edu.fateczl.tcc.enums.comum.SexoEnum;
 import br.edu.fateczl.tcc.service.MedidaService;
 import io.swagger.v3.oas.annotations.Operation;
 import io.swagger.v3.oas.annotations.responses.ApiResponse;

@@ -1,14 +1,14 @@
 package br.edu.fateczl.tcc.dto.traje;
 
-import br.edu.fateczl.tcc.enums.CondicaoTraje;
-import br.edu.fateczl.tcc.enums.CorTraje;
-import br.edu.fateczl.tcc.enums.EstampaTraje;
-import br.edu.fateczl.tcc.enums.SexoEnum;
-import br.edu.fateczl.tcc.enums.StatusTraje;
-import br.edu.fateczl.tcc.enums.TamanhoTraje;
-import br.edu.fateczl.tcc.enums.TecidoTraje;
-import br.edu.fateczl.tcc.enums.TexturaTraje;
-import br.edu.fateczl.tcc.enums.TipoTraje;
+import br.edu.fateczl.tcc.enums.traje.CondicaoTraje;
+import br.edu.fateczl.tcc.enums.traje.CorTraje;
+import br.edu.fateczl.tcc.enums.traje.EstampaTraje;
+import br.edu.fateczl.tcc.enums.comum.SexoEnum;
+import br.edu.fateczl.tcc.enums.traje.StatusTraje;
+import br.edu.fateczl.tcc.enums.traje.TamanhoTraje;
+import br.edu.fateczl.tcc.enums.traje.TecidoTraje;
+import br.edu.fateczl.tcc.enums.traje.TexturaTraje;
+import br.edu.fateczl.tcc.enums.traje.TipoTraje;
 
 import java.math.BigDecimal;
 import java.time.LocalDateTime;

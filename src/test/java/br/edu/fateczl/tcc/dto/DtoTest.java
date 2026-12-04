@@ -4,7 +4,7 @@ import br.edu.fateczl.tcc.domain.endereco.Endereco;
 import br.edu.fateczl.tcc.dto.cliente.ClienteRequest;
 import br.edu.fateczl.tcc.dto.cliente.ClienteResponse;
 import br.edu.fateczl.tcc.dto.endereco.EnderecoRequest;
-import br.edu.fateczl.tcc.enums.SiglaEstados;
+import br.edu.fateczl.tcc.enums.endereco.SiglaEstados;
 import org.junit.jupiter.api.DisplayName;
 import org.junit.jupiter.api.Nested;
 import org.junit.jupiter.api.Test;

@@ -10,7 +10,7 @@ import org.springframework.data.jpa.repository.Query;
 import org.springframework.data.repository.query.Param;
 
 import br.edu.fateczl.tcc.domain.medida.Medida;
-import br.edu.fateczl.tcc.enums.SexoEnum;
+import br.edu.fateczl.tcc.enums.comum.SexoEnum;
 
 public interface MedidaRepository extends JpaRepository<Medida, Long>,
                                           JpaSpecificationExecutor<Medida> {

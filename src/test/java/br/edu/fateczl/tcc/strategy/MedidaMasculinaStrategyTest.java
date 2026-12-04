@@ -4,7 +4,7 @@ import br.edu.fateczl.tcc.domain.cliente.Cliente;
 import br.edu.fateczl.tcc.domain.medida.Medida;
 import br.edu.fateczl.tcc.domain.medida.MedidaMasculina;
 import br.edu.fateczl.tcc.dto.masculina.MedidaMasculinaRequest;
-import br.edu.fateczl.tcc.enums.SexoEnum;
+import br.edu.fateczl.tcc.enums.comum.SexoEnum;
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.DisplayName;
 import org.junit.jupiter.api.Nested;

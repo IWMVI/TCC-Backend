@@ -2,10 +2,10 @@ package br.edu.fateczl.tcc.controller;
 
 import br.edu.fateczl.tcc.dto.traje.TrajeRequest;
 import br.edu.fateczl.tcc.dto.traje.TrajeResponse;
-import br.edu.fateczl.tcc.enums.SexoEnum;
-import br.edu.fateczl.tcc.enums.StatusTraje;
-import br.edu.fateczl.tcc.enums.TamanhoTraje;
-import br.edu.fateczl.tcc.enums.TipoTraje;
+import br.edu.fateczl.tcc.enums.comum.SexoEnum;
+import br.edu.fateczl.tcc.enums.traje.StatusTraje;
+import br.edu.fateczl.tcc.enums.traje.TamanhoTraje;
+import br.edu.fateczl.tcc.enums.traje.TipoTraje;
 import br.edu.fateczl.tcc.exception.ResourceNotFoundException;
 import br.edu.fateczl.tcc.service.TrajeService;
 import br.edu.fateczl.tcc.util.TrajeDataBuilder;

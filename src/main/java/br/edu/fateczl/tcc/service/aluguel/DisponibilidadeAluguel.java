@@ -4,7 +4,7 @@ import br.edu.fateczl.tcc.domain.aluguel.Aluguel;
 import br.edu.fateczl.tcc.domain.aluguel.ItemAluguel;
 import br.edu.fateczl.tcc.domain.traje.Traje;
 import br.edu.fateczl.tcc.dto.aluguel.ItemAluguelRequest;
-import br.edu.fateczl.tcc.enums.StatusTraje;
+import br.edu.fateczl.tcc.enums.traje.StatusTraje;
 import br.edu.fateczl.tcc.exception.BusinessException;
 import br.edu.fateczl.tcc.exception.ResourceNotFoundException;
 import br.edu.fateczl.tcc.mapper.ItemAluguelMapper;

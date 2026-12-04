@@ -1,4 +1,4 @@
-package br.edu.fateczl.tcc.enums;
+package br.edu.fateczl.tcc.enums.endereco;
 
 import com.fasterxml.jackson.annotation.JsonValue;
 

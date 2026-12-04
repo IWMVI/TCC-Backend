@@ -1,6 +1,5 @@
 package br.edu.fateczl.tcc.controller;
 
-import br.edu.fateczl.tcc.enums.*;
 import org.junit.jupiter.api.DisplayName;
 import org.junit.jupiter.api.Test;
 import org.springframework.beans.factory.annotation.Autowired;
@@ -35,6 +34,8 @@ class EnumControllerTest {
                 .andExpect(jsonPath("$.textura").isArray())
                 .andExpect(jsonPath("$.status").isArray())
                 .andExpect(jsonPath("$.genero").isArray())
-                .andExpect(jsonPath("$.condicao").isArray());
+                .andExpect(jsonPath("$.condicao").isArray())
+                .andExpect(jsonPath("$.statusAluguel").isArray())
+                .andExpect(jsonPath("$.ocasiao").isArray());
     }
 }

@@ -1,8 +1,8 @@
 package br.edu.fateczl.tcc.specification;
 
 import br.edu.fateczl.tcc.domain.aluguel.Aluguel;
-import br.edu.fateczl.tcc.enums.StatusAluguel;
-import br.edu.fateczl.tcc.enums.TipoOcasiao;
+import br.edu.fateczl.tcc.enums.aluguel.StatusAluguel;
+import br.edu.fateczl.tcc.enums.aluguel.TipoOcasiao;
 import org.springframework.data.jpa.domain.Specification;
 
 import java.time.LocalDate;

@@ -4,8 +4,8 @@ import br.edu.fateczl.tcc.domain.aluguel.Aluguel;
 import br.edu.fateczl.tcc.domain.cliente.Cliente;
 import br.edu.fateczl.tcc.domain.aluguel.ItemAluguel;
 import br.edu.fateczl.tcc.domain.traje.Traje;
-import br.edu.fateczl.tcc.enums.StatusAluguel;
-import br.edu.fateczl.tcc.enums.TipoOcasiao;
+import br.edu.fateczl.tcc.enums.aluguel.StatusAluguel;
+import br.edu.fateczl.tcc.enums.aluguel.TipoOcasiao;
 
 import java.math.BigDecimal;
 import java.time.LocalDate;

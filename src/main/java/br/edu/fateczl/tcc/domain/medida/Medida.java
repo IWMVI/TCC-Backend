@@ -1,7 +1,7 @@
 package br.edu.fateczl.tcc.domain.medida;
 
 import br.edu.fateczl.tcc.domain.cliente.Cliente;
-import br.edu.fateczl.tcc.enums.SexoEnum;
+import br.edu.fateczl.tcc.enums.comum.SexoEnum;
 import jakarta.persistence.*;
 import lombok.*;
 import lombok.experimental.SuperBuilder;

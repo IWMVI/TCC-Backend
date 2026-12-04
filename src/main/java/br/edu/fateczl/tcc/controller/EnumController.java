@@ -1,6 +1,17 @@
 package br.edu.fateczl.tcc.controller;
 
-import br.edu.fateczl.tcc.enums.*;
+import br.edu.fateczl.tcc.enums.DisplayEnum;
+import br.edu.fateczl.tcc.enums.aluguel.StatusAluguel;
+import br.edu.fateczl.tcc.enums.aluguel.TipoOcasiao;
+import br.edu.fateczl.tcc.enums.comum.SexoEnum;
+import br.edu.fateczl.tcc.enums.traje.CondicaoTraje;
+import br.edu.fateczl.tcc.enums.traje.CorTraje;
+import br.edu.fateczl.tcc.enums.traje.EstampaTraje;
+import br.edu.fateczl.tcc.enums.traje.StatusTraje;
+import br.edu.fateczl.tcc.enums.traje.TamanhoTraje;
+import br.edu.fateczl.tcc.enums.traje.TecidoTraje;
+import br.edu.fateczl.tcc.enums.traje.TexturaTraje;
+import br.edu.fateczl.tcc.enums.traje.TipoTraje;
 import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.GetMapping;
 import org.springframework.web.bind.annotation.RequestMapping;

@@ -1,7 +1,7 @@
 package br.edu.fateczl.tcc.dto.aluguel;
 
-import br.edu.fateczl.tcc.enums.StatusAluguel;
-import br.edu.fateczl.tcc.enums.TipoOcasiao;
+import br.edu.fateczl.tcc.enums.aluguel.StatusAluguel;
+import br.edu.fateczl.tcc.enums.aluguel.TipoOcasiao;
 import jakarta.validation.constraints.Digits;
 import jakarta.validation.constraints.FutureOrPresent;
 import jakarta.validation.constraints.NotEmpty;

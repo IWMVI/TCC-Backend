@@ -1,8 +1,8 @@
 package br.edu.fateczl.tcc.domain.aluguel;
 
 import br.edu.fateczl.tcc.domain.cliente.Cliente;
-import br.edu.fateczl.tcc.enums.StatusAluguel;
-import br.edu.fateczl.tcc.enums.TipoOcasiao;
+import br.edu.fateczl.tcc.enums.aluguel.StatusAluguel;
+import br.edu.fateczl.tcc.enums.aluguel.TipoOcasiao;
 import jakarta.persistence.*;
 import lombok.EqualsAndHashCode;
 import lombok.Getter;

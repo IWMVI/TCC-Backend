@@ -8,7 +8,7 @@ import br.edu.fateczl.tcc.domain.traje.Traje;
 import br.edu.fateczl.tcc.dto.devolucao.DevolucaoRequest;
 import br.edu.fateczl.tcc.dto.devolucao.DevolucaoUpdateRequest;
 import br.edu.fateczl.tcc.dto.devolucao.ItemDevolucaoRequest;
-import br.edu.fateczl.tcc.enums.CondicaoTraje;
+import br.edu.fateczl.tcc.enums.traje.CondicaoTraje;
 import br.edu.fateczl.tcc.repository.AluguelRepository;
 import br.edu.fateczl.tcc.repository.ClienteRepository;
 import br.edu.fateczl.tcc.repository.DevolucaoRepository;

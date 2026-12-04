@@ -64,7 +64,19 @@ graph TB
         end
 
         subgraph pkg_enums["«package» br.edu.fateczl.tcc.enums"]
-            enm["StatusAluguel<br/>StatusTraje<br/>CondicaoTraje<br/>SexoEnum<br/>..."]
+            enum_shared["DisplayEnum<br/>EnumUtils"]
+            subgraph pkg_enums_aluguel["«package» br.edu.fateczl.tcc.enums.aluguel"]
+                enm_aluguel["StatusAluguel<br/>TipoOcasiao"]
+            end
+            subgraph pkg_enums_traje["«package» br.edu.fateczl.tcc.enums.traje"]
+                enm_traje["CondicaoTraje<br/>CorTraje<br/>EstampaTraje<br/>StatusTraje<br/>TamanhoTraje<br/>TecidoTraje<br/>TexturaTraje<br/>TipoTraje"]
+            end
+            subgraph pkg_enums_endereco["«package» br.edu.fateczl.tcc.enums.endereco"]
+                enm_endereco["SiglaEstados"]
+            end
+            subgraph pkg_enums_comum["«package» br.edu.fateczl.tcc.enums.comum"]
+                enm_comum["SexoEnum"]
+            end
         end
 
         subgraph pkg_exception["«package» br.edu.fateczl.tcc.exception"]

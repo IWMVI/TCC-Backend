@@ -1,6 +1,6 @@
 package br.edu.fateczl.tcc.dto.masculina;
 
-import br.edu.fateczl.tcc.enums.SexoEnum;
+import br.edu.fateczl.tcc.enums.comum.SexoEnum;
 
 import java.math.BigDecimal;
 import java.time.LocalDate;

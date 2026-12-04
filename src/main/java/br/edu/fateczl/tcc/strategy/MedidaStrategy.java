@@ -2,7 +2,7 @@ package br.edu.fateczl.tcc.strategy;
 
 import br.edu.fateczl.tcc.domain.cliente.Cliente;
 import br.edu.fateczl.tcc.domain.medida.Medida;
-import br.edu.fateczl.tcc.enums.SexoEnum;
+import br.edu.fateczl.tcc.enums.comum.SexoEnum;
 
 public interface MedidaStrategy<T> {
 

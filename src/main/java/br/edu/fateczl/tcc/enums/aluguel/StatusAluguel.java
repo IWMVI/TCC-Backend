@@ -1,5 +1,7 @@
-package br.edu.fateczl.tcc.enums;
+package br.edu.fateczl.tcc.enums.aluguel;
 
+import br.edu.fateczl.tcc.enums.DisplayEnum;
+import br.edu.fateczl.tcc.enums.EnumUtils;
 import com.fasterxml.jackson.annotation.JsonCreator;
 import com.fasterxml.jackson.annotation.JsonValue;
 

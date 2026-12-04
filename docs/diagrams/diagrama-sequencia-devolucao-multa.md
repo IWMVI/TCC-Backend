@@ -9,7 +9,7 @@ sequenceDiagram
     autonumber
     actor React as Frontend React
     participant Ctrl as br.edu.fateczl.tcc.controller.AluguelController
-    participant AlgSvc as br.edu.fateczl.tcc.service.AluguelService
+    participant AlgSvc as br.edu.fateczl.tcc.service.aluguel.AluguelService
     participant DevSvc as br.edu.fateczl.tcc.service.DevolucaoService
     participant AlgRepo as br.edu.fateczl.tcc.repository.AluguelRepository
     participant TrjRepo as br.edu.fateczl.tcc.repository.TrajeRepository

@@ -3,7 +3,7 @@ package br.edu.fateczl.tcc.domain.cliente;
 import br.edu.fateczl.tcc.domain.medida.Medida;
 import br.edu.fateczl.tcc.domain.aluguel.Aluguel;
 import br.edu.fateczl.tcc.domain.endereco.Endereco;
-import br.edu.fateczl.tcc.enums.SexoEnum;
+import br.edu.fateczl.tcc.enums.comum.SexoEnum;
 import com.fasterxml.jackson.annotation.JsonIgnore;
 import jakarta.persistence.*;
 import lombok.*;

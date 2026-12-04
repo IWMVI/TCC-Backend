@@ -1,6 +1,6 @@
 package br.edu.fateczl.tcc.dto.devolucao;
 
-import br.edu.fateczl.tcc.enums.CondicaoTraje;
+import br.edu.fateczl.tcc.enums.traje.CondicaoTraje;
 import jakarta.validation.constraints.NotNull;
 
 public record ItemDevolucaoRequest(

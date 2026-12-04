@@ -1,6 +1,6 @@
 package br.edu.fateczl.tcc.dto.endereco;
 
-import br.edu.fateczl.tcc.enums.SiglaEstados;
+import br.edu.fateczl.tcc.enums.endereco.SiglaEstados;
 import jakarta.validation.constraints.NotBlank;
 import jakarta.validation.constraints.NotNull;
 

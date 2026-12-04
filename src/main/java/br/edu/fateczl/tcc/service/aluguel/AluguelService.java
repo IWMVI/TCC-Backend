@@ -1,4 +1,4 @@
-package br.edu.fateczl.tcc.service;
+package br.edu.fateczl.tcc.service.aluguel;
 
 import br.edu.fateczl.tcc.domain.aluguel.Aluguel;
 import br.edu.fateczl.tcc.domain.aluguel.ItemAluguel;
@@ -6,16 +6,13 @@ import br.edu.fateczl.tcc.domain.cliente.Cliente;
 import br.edu.fateczl.tcc.dto.aluguel.*;
 import br.edu.fateczl.tcc.dto.devolucao.DevolucaoRequest;
 import br.edu.fateczl.tcc.dto.devolucao.DevolucaoResponse;
-import br.edu.fateczl.tcc.enums.StatusAluguel;
+import br.edu.fateczl.tcc.enums.aluguel.StatusAluguel;
 import br.edu.fateczl.tcc.exception.BusinessException;
 import br.edu.fateczl.tcc.exception.ResourceNotFoundException;
 import br.edu.fateczl.tcc.mapper.AluguelMapper;
 import br.edu.fateczl.tcc.repository.AluguelRepository;
 import br.edu.fateczl.tcc.repository.ClienteRepository;
 import br.edu.fateczl.tcc.repository.ItemAluguelRepository;
-import br.edu.fateczl.tcc.service.aluguel.CalculadoraValorAluguel;
-import br.edu.fateczl.tcc.service.aluguel.DisponibilidadeAluguel;
-import br.edu.fateczl.tcc.service.aluguel.StatusPrazoAluguel;
 import br.edu.fateczl.tcc.service.devolucao.RegistroDevolucaoService;
 import br.edu.fateczl.tcc.specification.AluguelSpecification;
 import lombok.RequiredArgsConstructor;
